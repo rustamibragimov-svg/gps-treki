@@ -1829,6 +1829,9 @@ const LEAFLET_CSS = { url:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/
   sri:'sha512-Zcn6bjR/8RZbLEpLIeOwNtzREBAJnUKESxces60Mpoj+2okopSAcSUIUOseddDm0cxnGQzxIR7vJgsLZbdLE3w==' };
 const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+/* подложка OSM для всех карт. В документе стоит no-referrer, а сервер OSM без Referer отдаёт «Access blocked» —
+   слою разрешено передавать только адрес сайта */
+const osmLayer = L => L.tileLayer(OSM_TILES, { maxZoom:19, attribution:OSM_ATTRIBUTION, referrerPolicy:'strict-origin-when-cross-origin' });
 /* цвета линий Leaflet задаются атрибутами SVG — var(--…) там не работает */
 const MAP_COLOR = { plan:'#2563EB', img:'#EA580C', imgOut:'#94A3B8', off:'#DC2626' };
 const MAP_DEFAULT_VIEW = [40.7, 71.3];   // Ферганская долина — если рисовать нечего
@@ -2094,8 +2097,7 @@ function drawRouteMap(L, el, d, outBox, routeDate, geo){
     else map.setView(MAP_DEFAULT_VIEW, 9);
   };
   routeMap = { map, fit };
-  /* в документе стоит no-referrer, а сервер OSM без Referer подложку не отдаёт — только адрес сайта */
-  L.tileLayer(OSM_TILES, { maxZoom:19, attribution:OSM_ATTRIBUTION, referrerPolicy:'strict-origin-when-cross-origin' }).addTo(map);
+  osmLayer(L).addTo(map);
   const icon = (cls, text, size) => L.divIcon({ className:cls, html:h('span', null, text), iconSize:size, iconAnchor:[size[0] / 2, size[1] / 2] });
   const tip = (...lines) => h('div', { class:'map-tip' }, lines.filter(Boolean).map(x => h('div', null, x)));
 
@@ -3956,7 +3958,7 @@ async function omMountMap(){
   const L = await loadLeaflet();
   if (omView) return omView;
   const map = L.map('om-map', { zoomControl:true }).setView([41, 69], 7);
-  L.tileLayer(OSM_TILES, { maxZoom:19, attribution:OSM_ATTRIBUTION }).addTo(map);
+  osmLayer(L).addTo(map);
   /* один холст на всё: второй холст лёг бы поверх точек и забирал щелчки */
   const renderer = L.canvas({ padding:0.3 });
   omView = { map, renderer, layer:L.layerGroup().addTo(map), depotLayer:L.layerGroup().addTo(map),

@@ -273,6 +273,37 @@
   td.good{color:var(--success-fg)}
   @media (max-width:1280px){ .saas-two{grid-template-columns:1fr} }
   @media (max-width:640px){ .saas-ctl .wide{grid-column:auto} }
+  /* карта заказов: панель слева, карта справа во всю высоту */
+  .om{display:grid;grid-template-columns:minmax(440px,560px) 1fr;gap:16px;height:calc(100vh - 140px);min-height:520px}
+  .om-side{overflow-y:auto;padding-right:4px}
+  .om-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:12px;margin-bottom:12px}
+  .om-card .bar{margin-bottom:8px} .om-card .note{margin:6px 0 0}
+  .om-card .tbl{box-shadow:none;margin-bottom:0;max-height:none}
+  details.om-card > summary{font-weight:600;font-size:13px}
+  .om-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .om-row select{max-width:220px}
+  .weak{color:var(--muted-fg);font-size:12px}
+  .om-map{border-radius:var(--radius);box-shadow:var(--shadow-card);min-height:480px;background:var(--muted)}
+  .om-map.pick{cursor:crosshair}
+  .om-tbl td,.om-tbl th{padding:4px 6px;white-space:nowrap}
+  .om-tbl select{font-size:12px;padding:2px 4px}
+  .om-d{display:block;font-size:11px;line-height:1.1}
+  .om-d.up{color:var(--danger-fg)} .om-d.down{color:var(--success-fg)} .om-d.zero{color:var(--muted-fg)}
+  .om-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;flex:none}
+  .om-cfg{display:grid;grid-template-columns:1fr 100px;gap:4px 8px;align-items:center;font-size:12px}
+  .om-cfg input{width:100px;text-align:right}
+  .om-pop{font-size:12px;line-height:1.45;min-width:220px}
+  .om-pop b{font-weight:600}
+  .om-pop .om-row{margin-top:8px}
+  .om-pop .btn{padding:4px 8px}
+  .om-pop label{display:grid;grid-template-columns:120px 1fr;gap:6px;align-items:center;margin-top:4px}
+  .om-pop input,.om-pop select{width:100%;padding:3px 6px;font-size:12px}
+  .om-pop .om-err{color:var(--danger-fg);margin-top:4px}
+  .om-depot{width:26px;height:26px;border-radius:6px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);color:#fff;
+    font:600 13px/22px var(--font,inherit);text-align:center}
+  .om-depot.closed{opacity:.35}
+  .om-added{width:14px;height:14px;transform:rotate(45deg);border:2px solid #0f172a;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+  @media (max-width:1100px){ .om{grid-template-columns:1fr;height:auto} .om-map{height:70vh} }
   .lg.img-dash{width:18px;border-top:2px dashed #EA580C}
   .lg.img-tick{width:14px;border-top:2.5px solid #EA580C}
   .lg.b25{width:12px;height:12px;border-radius:3px;background:#CBD5E1}
@@ -374,6 +405,8 @@
       <svg class="i" viewBox="0 0 24 24"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg></button>
     <button role="tab" id="t-saas" aria-controls="p-saas" aria-selected="false" aria-label="Гипотеза: Dextra во всех регионах" title="Гипотеза">
       <svg class="i" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button>
+    <button role="tab" id="t-om" aria-controls="p-om" aria-selected="false" aria-label="Карта заказов: склады области" title="Карта заказов">
+      <svg class="i" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
     <button role="tab" id="t-ref" aria-controls="p-ref" aria-selected="false" aria-label="Справочник: откуда данные и как считается" title="Справочник">
       <svg class="i" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></button>
     <button role="tab" id="t-sync" aria-controls="p-sync" aria-selected="false" aria-label="Загрузка данных" title="Загрузка данных">
@@ -487,10 +520,70 @@
         </div>
       </section>
 
+      <section role="tabpanel" id="p-om" aria-labelledby="t-om" hidden>
+        <p class="msg" id="msg-om" aria-live="polite"></p>
+        <div class="om">
+          <div class="om-side">
+            <div class="om-card">
+              <div class="bar"><h2>Вариант</h2><span class="chip warn" id="om-dirty" hidden>есть несохранённые правки</span></div>
+              <div class="om-row">
+                <select id="om-scn" aria-label="Открытый вариант"></select>
+                <button class="btn primary" id="om-save" type="button">Сохранить</button>
+                <button class="btn" id="om-save-as" type="button">Сохранить как…</button>
+                <button class="btn" id="om-rename" type="button">Переименовать</button>
+                <button class="btn" id="om-del" type="button">Удалить</button>
+              </div>
+              <p class="note" id="om-scn-info"></p>
+            </div>
+            <div class="om-card">
+              <div class="bar"><h2>Период</h2></div>
+              <div class="om-row"><span class="weak">месяцы</span>
+                <select id="om-from" aria-label="Первый месяц"></select><span>—</span><select id="om-to" aria-label="Последний месяц"></select>
+                <button class="btn" id="om-load" type="button">Показать</button></div>
+              <div class="fgroup" id="om-months" role="group" aria-label="Месяц в расчёте"></div>
+            </div>
+            <div class="om-card">
+              <div class="bar"><h2>Склады</h2><span class="weak">в рабочий день</span></div>
+              <div class="tbl om-tbl" id="om-wh"></div>
+              <p class="note">Машины и км — оценка модели (см. «Допущения»), в скобках — машин в день по архиву. Под км и ГСМ —
+                разница к исходному делению при той же модели. Галочка — склад открыт: закрытый отдаёт клиентов ближайшему
+                открытому. Склад без своих заказов в архиве — только добавленные ему клиенты.</p>
+            </div>
+            <div class="om-card">
+              <div class="bar"><h2>Выделено</h2><span class="weak" id="om-sel-n"></span></div>
+              <div class="om-row">
+                <button class="btn" id="om-lasso" type="button" aria-pressed="false">Обвести на карте</button>
+                <button class="btn" id="om-sel-clear" type="button">Снять выделение</button></div>
+              <p class="note" id="om-sel-info"></p>
+              <div class="om-row" id="om-sel-to"></div>
+            </div>
+            <div class="om-card">
+              <div class="bar"><h2>Правки</h2></div>
+              <div class="om-row">
+                <button class="btn" id="om-add" type="button" aria-pressed="false">Добавить клиента</button>
+                <button class="btn" id="om-undo" type="button">Отменить</button>
+                <button class="btn" id="om-reset" type="button">Исходное деление</button>
+                <button class="btn" id="om-nearest" type="button">Всех — ближайшему складу</button>
+                <button class="btn" id="om-csv" type="button">Перенесённые (CSV)</button></div>
+              <p class="note" id="om-moved"></p>
+              <p class="note">Щелчок по точке — карточка клиента и кнопки складов. Shift + щелчок — выделить. «Добавить клиента»,
+                затем щелчок по карте — новый клиент (ромб): учитывается в машинах и км каждый рабочий день.</p>
+            </div>
+            <details class="more om-card"><summary>Рабочие зоны (агенты)</summary>
+              <p class="note">Перенос зоны целиком. «смешано» — клиенты зоны у разных складов.</p>
+              <div class="tbl om-tbl" id="om-zones"></div></details>
+            <details class="more om-card"><summary>Допущения</summary>
+              <p class="note">Из настроек (ключи ord_*). Правка здесь — только «что если» в этом окне, в базу не пишется.</p>
+              <div class="om-cfg" id="om-cfg"></div></details>
+          </div>
+          <div class="om-map" id="om-map" aria-label="Карта заказов"></div>
+        </div>
+      </section>
+
       <section role="tabpanel" id="p-ref" aria-labelledby="t-ref" hidden>
         <nav class="ref-nav" aria-label="Разделы справочника">
           <a href="#ref-src">Источники данных</a><a href="#ref-checks">Свод и проверки</a><a href="#ref-opt">Оптимизация</a>
-          <a href="#ref-hyp">Гипотеза</a><a href="#ref-regions">Справочник регионов</a><a href="#ref-cfg">Настройки расчёта</a>
+          <a href="#ref-hyp">Гипотеза</a><a href="#ref-om">Карта заказов</a><a href="#ref-regions">Справочник регионов</a><a href="#ref-cfg">Настройки расчёта</a>
           <a href="#ref-caveats">Что держать в уме</a></nav>
 
         <div class="ref-block" id="ref-src">
@@ -564,6 +657,17 @@
           </ul>
         </div>
 
+        <div class="ref-block" id="ref-om">
+          <h3>Карта заказов: склады области</h3>
+          <ul>
+            <li><b>Данные:</b> архив заказов Smartup (вкладка «Загрузка»): клиент, его склад-владелец (проект), координаты из «GPS координаты», заказы и вес брутто по дням. Заказы с отказом входят — машина к клиенту ездила. Координаты-заглушка или дальше порога ord_gps_max_km от своего склада — клиент «без координат», на карту не попадает (их число — в подсказке над таблицей складов). Склады, их координаты и ставки ГСМ — справочник складов карты в базе.</li>
+            <li><b>Машины и км — оценка, а не маршруты Dextra:</b> по каждому рабочему дню и складу клиенты дня обходятся по кругу вокруг склада и режутся на рейсы — не больше ord_per_car точек и ord_cap_kg кг на машину; рейс — «ближайший сосед» и улучшение 2-opt; расстояние = <span class="f">по прямой × ord_road</span>; рейс дольше смены ord_shift_h (<span class="f">км / ord_speed + точек × ord_stop_min</span>) делится на две машины. В день: <span class="f">сумма за дни / рабочих дней периода</span>.</li>
+            <li><b>Факт</b> в скобках — машин в день по архиву («Автотранспорт»; без машины — экспедитор). Км модели обычно выше путевых листов — смотрите разницу между вариантами, а не сами км.</li>
+            <li><b>ГСМ в месяц:</b> <span class="f">км модели за период × ставка склада / месяцев в периоде</span>.</li>
+            <li><b>Вариант</b> хранит только правки: какой клиент какому складу отдан, добавленные вручную клиенты (заказов и кг в рабочий день) и закрытые склады. Он не зависит от периода: открытый за другие месяцы, применяется к клиентам этих месяцев. Сохраняет любой, у кого есть вход; если вариант изменили после того, как вы его открыли, страница спросит, перезаписывать ли.</li>
+          </ul>
+        </div>
+
         <div class="ref-block" id="ref-regions">
           <h3>Справочник регионов</h3>
           <p>Исходные цифры «Гипотезы» и ставок за км. Обновляются в базе (таблица gsm_region_base).</p>
@@ -607,6 +711,19 @@
         <div class="tbl" id="tbl-sync-city"></div>
         <details class="more"><summary>Журнал загрузок Dextra</summary>
           <div class="tbl" id="tbl-sync"></div>
+        </details>
+        <div class="bar"><h2>Архив заказов Smartup — для карты заказов</h2>
+          <input type="file" id="ord-file" accept=".xlsx" hidden>
+          <button class="btn" id="ord-pick" type="button">Выбрать файл…</button>
+          <button class="btn primary" id="ord-write" type="button" disabled>Записать в базу</button></div>
+        <p class="note">Выгрузка «Архив заказов» из Smartup (xlsx) с колонками «Рабочая зона», «Клиент», «ИД клиента», «GPS координаты»,
+          «Автотранспорт», «Экспедитор», «Вес брутто», «Проект», «Дата доставки», «Наличие отказа», «Сумма». Берутся проекты-склады из
+          справочника складов карты; дни файла заменяются целиком по каждому проекту — повторная загрузка не дублирует. Файл за год
+          разбирается до минуты; если браузер не справится — выгрузите из Smartup по 3 месяца.</p>
+        <p class="msg" id="msg-ord" aria-live="polite"></p>
+        <div class="tbl" id="tbl-ord-preview"></div>
+        <details class="more"><summary>Журнал загрузок архива заказов</summary>
+          <div class="tbl" id="tbl-ord-loads"></div>
         </details>
       </section>
 
@@ -718,14 +835,16 @@ async function freshToken(){
 }
 
 /* ============ клиент PostgREST ============ */
-/* opts: { method, body } — для вызова функций базы (rpc/…); по умолчанию GET */
+/* opts: { method, body, prefer } — для вызова функций базы (rpc/…) и записи; по умолчанию GET.
+   prefer — заголовок Prefer PostgREST (return=representation: вернуть записанные строки) */
 async function api(path, opts){
   if (!session) throw new Error('Нужно войти.');
   const method = (opts && opts.method) || 'GET';
   const call = token => fetch(SUP_URL + '/rest/v1/' + path, {
     method,
     headers:Object.assign({ 'apikey':SUP_KEY, 'Authorization':'Bearer ' + token, 'Accept':'application/json' },
-      method === 'GET' ? {} : { 'Content-Type':'application/json' }),
+      method === 'GET' ? {} : { 'Content-Type':'application/json' },
+      opts && opts.prefer ? { 'Prefer':opts.prefer } : {}),
     body:opts && opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
   });
   /* отказ сервера входа при обновлении токена — сессия мертва: на вход, а не по кругу */
@@ -774,7 +893,7 @@ const q = v => encodeURIComponent(String(v));
    что нужно отчётам IMG: общие строки, листы, значения ячеек. */
 const XLSX_MAX_BYTES = 30e6;        // файл отчёта IMG за полтора месяца — около 1 МБ
 const XLSX_MAX_UNPACKED = 80e6;     // защита от «zip-бомбы»: столько распакованного на часть файла
-async function readZip(buf){
+async function readZip(buf, maxUnpacked){
   const dv = new DataView(buf), u8 = new Uint8Array(buf);
   let eocd = -1;
   for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 66000); i--){
@@ -796,6 +915,7 @@ async function readZip(buf){
   }
   /* каждая часть распаковывается один раз: тысяча листов на одну и ту же часть не размножит 80 МБ */
   const unpacked = new Map();
+  let used = 0;   // распаковано всего: предел — на файл, а не на каждую часть
   return name => {
     if (!unpacked.has(name)) unpacked.set(name, unpack(name));
     return unpacked.get(name);
@@ -812,8 +932,8 @@ async function readZip(buf){
     for (;;){
       const { done, value } = await reader.read();
       if (done) break;
-      total += value.length;
-      if (total > XLSX_MAX_UNPACKED){ reader.cancel(); throw new Error('файл Excel распаковывается в слишком большой объём'); }
+      total += value.length; used += value.length;
+      if (used > maxUnpacked){ reader.cancel(); throw new Error('файл Excel распаковывается в слишком большой объём'); }
       parts.push(value);
     }
     return dec.decode(await new Blob(parts).arrayBuffer());
@@ -824,16 +944,18 @@ const xmlText = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quo
 const colIndex = ref => { let n = 0; for (const ch of ref.replace(/\d+/g, '')) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
 /* { sheets: имя листа → массив строк (массивы значений),
      links: имя листа → Map «строка:столбец» (индексы в sheets) → адрес ссылки ячейки } */
-async function readXlsx(file){
-  if (file.size > XLSX_MAX_BYTES) throw new Error(`файл больше ${XLSX_MAX_BYTES / 1e6} МБ — это не отчёт IMG`);
-  try { return await readXlsxUnchecked(file); }
+/* lim — пределы для своего вида файлов: { maxBytes, maxUnpacked, what }; по умолчанию — отчёт IMG */
+async function readXlsx(file, lim){
+  const { maxBytes, maxUnpacked, what } = Object.assign({ maxBytes:XLSX_MAX_BYTES, maxUnpacked:XLSX_MAX_UNPACKED, what:'отчёт IMG' }, lim);
+  if (file.size > maxBytes) throw new Error(`файл больше ${maxBytes / 1e6} МБ — это не ${what}`);
+  try { return await readXlsxUnchecked(file, maxUnpacked); }
   catch(e){
     /* сбой разбора битого файла (RangeError и т. п.) — понятными словами */
     throw new Error(/файл|Excel|лист/.test(e.message) ? e.message : 'повреждённый файл Excel');
   }
 }
-async function readXlsxUnchecked(file){
-  const get = await readZip(await file.arrayBuffer());
+async function readXlsxUnchecked(file, maxUnpacked){
+  const get = await readZip(await file.arrayBuffer(), maxUnpacked);
   const wb = await get('xl/workbook.xml'), rels = await get('xl/_rels/workbook.xml.rels');
   if (!wb || !rels) throw new Error('в файле нет листов Excel');
   const shared = [];
@@ -1202,6 +1324,7 @@ async function loadData(){
     settingRows = s;
     settings = Object.fromEntries(s.map(x => [x.key, x.value]));
     markSeparateCities();
+    if (omStarted){ omRenderCfg(); if (om){ omDirtyAll(); omRefresh(); } }   // допущения карты заказов — из настроек
     /* IMG и четыре проверки маршрута — отдельными полями, а не правкой строки из базы */
     const imgBy = new Map(ri.map(x => [x.route_id, x]));
     const ctlBy = new Map(ct.map(x => [x.route_id, x]));
@@ -3619,8 +3742,942 @@ function renderRef(){
   ], rows, { empty:'Настроек нет', emptyHint:'Похоже, нет доступа к таблице settings.' }));
 }
 
+/* ============ карта заказов (раздел «Карта заказов») ============ */
+/* Заказы архива Smartup (таблицы ord_* в базе) на карте, перенос клиентов между складами и именованные варианты
+   (ord_scenarios). Машины и км — оценка: по каждому дню и складу клиенты дня обходятся по кругу вокруг склада и
+   режутся на рейсы по числу точек и весу; рейс — ближайший сосед + 2-opt, рейс дольше смены делится. Допущения —
+   ключи ord_* в settings, склады и ставки — ord_depots: исходник публичный, цифр бизнеса в нём нет. */
+const OM_COLORS = ['#1baf7a', '#eda100', '#eb6834', '#e87ba4', '#2a78d6', '#7c3aed', '#0891b2', '#65a30d'];
+const OM_CFG = [['ord_per_car', 'perCar', 'Точек на машину, не больше'], ['ord_cap_kg', 'cap', 'Груз на машину, кг'],
+  ['ord_road', 'road', 'Дорога / прямая'], ['ord_speed', 'speed', 'Скорость рейса, км/ч'],
+  ['ord_stop_min', 'stopMin', 'Минут на точку'], ['ord_shift_h', 'shiftH', 'Смена, часов']];
+const OM_PLACEHOLDER = [41.31208, 69.25974];   // заглушка «центр Ташкента» в карточках клиентов Smartup — это не место
+const OM_MONTHS_DEFAULT = 3;                    // при первом открытии — последние три месяца с заказами
+const OM_HISTORY_MAX = 50;
+const OM_ADDED_MAX = 200;                       // добавленных вручную в варианте; больше — вкладка считала бы минутами
+const OM_ADDED_ORDERS_MAX = 1000, OM_ADDED_KG_MAX = 100000;   // в день на одного клиента — защита от опечатки и порчи варианта
+const OM_KY = 110.57;                           // км на градус широты
+
+let om = null;           // загруженный период (omBuild)
+let omSeq = 0;           // номер загрузки периода: ответ устаревшей не рисуется
+let omScnSeq = 0;        // номер открытия варианта — отдельно, иначе он гасил бы загрузку периода
+let omBusy = false;      // идёт запись варианта: вторая не начинается (двойной щелчок дал бы ложный конфликт версий)
+let omMonthsAll = [];    // месяцы с заказами в базе, ГГГГ-ММ
+let omPick = '';         // месяц в расчёте внутри периода, '' — весь период
+let omSel = new Set();   // выделенные клиенты (индексы om.C)
+let omHist = [];         // отмена: снимки правок
+let omCfgUi = {};        // допущения, изменённые на странице («что если», в базу не пишутся)
+let omScnList = [];      // варианты: id, name, version, updated_by, updated_at
+let omScn = null;        // открытый вариант с data или null — исходное деление
+let omSavedSig = '';     // подпись сохранённого состояния: отличие — «есть несохранённые правки»
+let omView = null;       // карта Leaflet и её слои
+let omStarted = false;   // раздел открывали — данные загружены или грузятся
+
+const omColor = k => OM_COLORS[k % OM_COLORS.length];
+const omDot = k => h('span', { class:'om-dot', style:`background:${omColor(k)}` });
+const omMonthEnd = ym => { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); };
+const OM_MONTH_NAMES = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+const omMonthName = ym => OM_MONTH_NAMES[Number(ym.slice(5, 7)) - 1] + ' ' + ym.slice(0, 4);
+function omMonthsBetween(a, b){
+  const out = [];
+  for (let [y, m] = a.split('-').map(Number); `${y}-${String(m).padStart(2, '0')}` <= b; m === 12 ? (y++, m = 1) : m++)
+    out.push(`${y}-${String(m).padStart(2, '0')}`);
+  return out;
+}
+
+/* допущения: settings + правки на странице; без ключа оценка не считается — порогов в исходнике нет */
+function omCfg(){
+  const c = {}, missing = [];
+  for (const [key, k] of OM_CFG){
+    const v = Object.hasOwn(omCfgUi, k) ? omCfgUi[k] : cfg(key);
+    if (v > 0) c[k] = v; else missing.push(key);
+  }
+  return { c, missing };
+}
+
+/* ---------- данные периода ---------- */
+function omBuild(d, range){
+  const depots = (d.depots || []).filter(x => latLng(x.lat, x.lng)).map(x => ({ ...x, rate:n(x.rate) || 0 }));
+  const wh = depots.map(x => x.name);
+  const lat0 = depots.length ? depots.reduce((s, x) => s + x.lat, 0) / depots.length : 41;
+  const KX = 111.32 * Math.cos(lat0 * Math.PI / 180);
+  const C = [];
+  for (const row of d.clients || []){
+    const [id, p, name, zone, lat, lng, days] = row;
+    const k = wh.indexOf(p);
+    if (k < 0 || !latLng(lat, lng) || !Array.isArray(days)) continue;
+    C.push({ id:String(id), p, n:String(name || ''), z:String(zone || ''), la:lat, lo:lng, d:days, key:id + '|' + p, k });
+  }
+  const days = Array.isArray(d.days) ? d.days : [];
+  const dayClients = days.map(() => []);
+  C.forEach((c, i) => c.d.forEach(([di, o, kg]) => { if (dayClients[di]) dayClients[di].push([i, n(o) || 0, n(kg) || 0]); }));
+  const fact = {};
+  for (const [p, arr] of Object.entries(d.fact || {})){
+    const v = new Array(days.length).fill(0);
+    for (const [di, cnt] of arr) if (di >= 0 && di < days.length) v[di] = n(cnt) || 0;
+    fact[p] = v;
+  }
+  return { range, depots, wh, KX, C, N:C.length, days, dayClients, fact, noGps:d.no_gps || {},
+    cx:Float64Array.from(C, c => c.lo * KX), cy:Float64Array.from(C, c => c.la * OM_KY),
+    base:Int8Array.from(C, c => c.k), assign:Int8Array.from(C, c => c.k),
+    added:[], closed:new Set(), outside:{}, periodOrders:new Float64Array(C.length),
+    cache:{ baseKey:'', base:null, cur:{}, dirty:new Set(wh) } };
+}
+function omDirtyAll(){ if (om){ om.wh.forEach(w => om.cache.dirty.add(w)); om.cache.baseKey = ''; } }
+
+function omCleanAdded(x){
+  if (!x || typeof x !== 'object') return null;
+  const p = latLng(x.lat, x.lng), orders = n(x.orders), kg = n(x.kg);
+  if (!p || orders === null || kg === null || !(orders > 0 && orders <= OM_ADDED_ORDERS_MAX) || !(kg >= 0 && kg <= OM_ADDED_KG_MAX)) return null;
+  return { id:String(x.id || '').slice(0, 40) || 'n' + Math.random().toString(36).slice(2, 10),
+    name:String(x.name || '').slice(0, 200), lat:p.lat, lng:p.lng, wh:String(x.wh || ''), orders, kg };
+}
+/* применить правки варианта (или рабочую копию) к загруженному периоду */
+function omApply(data){
+  const a = data && data.assign && typeof data.assign === 'object' && !Array.isArray(data.assign) ? data.assign : {};
+  const keys = new Set(om.C.map(c => c.key));
+  om.assign = Int8Array.from(om.base);
+  om.C.forEach((c, i) => { const k = om.wh.indexOf(a[c.key]); if (k >= 0) om.assign[i] = k; });
+  /* правки клиентов вне загруженных месяцев не теряются — уходят в вариант как были */
+  om.outside = Object.fromEntries(Object.entries(a).filter(([k, w]) => !keys.has(k) && typeof w === 'string'));
+  om.closed = new Set((Array.isArray(data && data.closed) ? data.closed : []).filter(w => om.wh.includes(w)));
+  om.added = (Array.isArray(data && data.added) ? data.added : []).slice(0, OM_ADDED_MAX).map(omCleanAdded).filter(Boolean);
+  for (const x of om.added) if (!om.wh.includes(x.wh) || om.closed.has(x.wh)) x.wh = om.wh[omNearestK(x.lng * om.KX, x.lat * OM_KY)];
+  /* закрытый склад закрыт и для клиентов, которых не было в периоде, где его закрыли */
+  if (om.closed.size) for (let i = 0; i < om.N; i++) if (om.closed.has(om.wh[om.assign[i]])) om.assign[i] = omNearestK(om.cx[i], om.cy[i]);
+  omHist = []; omSel = new Set(); omDirtyAll();
+}
+/* правки как данные варианта: только отличия от исходного деления */
+function omData(){
+  const a = { ...om.outside };
+  om.C.forEach((c, i) => { if (om.assign[i] !== om.base[i]) a[c.key] = om.wh[om.assign[i]]; });
+  return { v:1, assign:a, added:om.added.map(x => ({ ...x })), closed:[...om.closed].sort() };
+}
+const omSig = d => JSON.stringify([Object.entries(d.assign).sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0), d.added, d.closed]);
+const omDirty = () => !!om && omSig(omData()) !== omSavedSig;
+/* открыть сохранённое и запомнить его подпись; work — правки, которые надо оставить поверх (смена периода) */
+function omApplySaved(work){
+  omApply(omScn ? omScn.data : null);
+  omSavedSig = omSig(omData());
+  if (work) omApply(work);
+}
+
+/* ---------- оценка машин и км ---------- */
+function omActiveDays(){
+  return om.days.map((d, i) => [d, i]).filter(([d]) => !omPick || d.startsWith(omPick)).map(([, i]) => i);
+}
+function omTourLen(dx, dy, pts){   // по прямой, км: ближайший сосед, затем 2-opt
+  const n1 = pts.length;
+  if (!n1) return 0;
+  const order = [], used = new Uint8Array(n1);
+  let px = dx, py = dy;
+  for (let s = 0; s < n1; s++){
+    let best = -1, bd = Infinity;
+    for (let j = 0; j < n1; j++) if (!used[j]){
+      const d2 = (pts[j].x - px) ** 2 + (pts[j].y - py) ** 2;
+      if (d2 < bd){ bd = d2; best = j; }
+    }
+    used[best] = 1; order.push(pts[best]); px = pts[best].x; py = pts[best].y;
+  }
+  const path = [{ x:dx, y:dy }, ...order, { x:dx, y:dy }];
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  for (let pass = 0, improved = true; improved && pass < 8; pass++){
+    improved = false;
+    for (let i = 1; i < path.length - 2; i++) for (let k = i + 1; k < path.length - 1; k++){
+      const delta = dist(path[i - 1], path[k]) + dist(path[i], path[k + 1]) - dist(path[i - 1], path[i]) - dist(path[k], path[k + 1]);
+      if (delta < -1e-9){ path.splice(i, k - i + 1, ...path.slice(i, k + 1).reverse()); improved = true; }
+    }
+  }
+  let L = 0;
+  for (let i = 1; i < path.length; i++) L += dist(path[i - 1], path[i]);
+  return L;
+}
+function omTours(dx, dy, pts, c){
+  if (!pts.length) return { km:0, cars:0 };
+  for (const p of pts) p.a = Math.atan2(p.y - dy, p.x - dx);
+  pts.sort((p, q) => p.a - q.a);
+  let gap = -1, start = 0;   // обход начинается в самом широком пустом секторе
+  for (let i = 0; i < pts.length; i++){
+    const next = i + 1 < pts.length ? pts[i + 1].a : pts[0].a + 2 * Math.PI;
+    if (next - pts[i].a > gap){ gap = next - pts[i].a; start = (i + 1) % pts.length; }
+  }
+  const ring = pts.slice(start).concat(pts.slice(0, start));
+  const groups = [];
+  let cur = [], kg = 0;
+  for (const p of ring){
+    if (cur.length && (cur.length + 1 > c.perCar || kg + p.kg > c.cap)){ groups.push(cur); cur = []; kg = 0; }
+    cur.push(p); kg += p.kg;
+  }
+  if (cur.length) groups.push(cur);
+  let km = 0, cars = 0;
+  const run = g => {
+    const L = omTourLen(dx, dy, g) * c.road;
+    if (L / c.speed + g.length * c.stopMin / 60 > c.shiftH && g.length > 1){
+      const half = g.length >> 1; run(g.slice(0, half)); run(g.slice(half)); return;
+    }
+    km += L; cars += 1;
+  };
+  groups.forEach(run);
+  return { km, cars };
+}
+function omStats(assign, w, c, withAdded){
+  const k = om.wh.indexOf(w), dep = om.depots[k];
+  const dx = dep.lng * om.KX, dy = dep.lat * OM_KY;
+  const days = omActiveDays();
+  const add = withAdded ? om.added.filter(x => x.wh === w) : [];
+  const seen = new Set();
+  let orders = 0, kg = 0, kmSum = 0, cars = 0, maxCars = 0;
+  for (const di of days){
+    const pts = [];
+    for (const [i, o, g] of om.dayClients[di]) if (assign[i] === k){ seen.add(i); orders += o; kg += g; pts.push({ x:om.cx[i], y:om.cy[i], kg:g }); }
+    for (const x of add){ orders += x.orders; kg += x.kg; pts.push({ x:x.lng * om.KX, y:x.lat * OM_KY, kg:x.kg }); }
+    const t = omTours(dx, dy, pts, c);
+    kmSum += t.km; cars += t.cars; maxCars = Math.max(maxCars, t.cars);
+  }
+  const f = om.fact[w];
+  return { clients:seen.size + add.length, orders, kg, km:kmSum, cars, maxCars, days:days.length,
+    fact:f && days.length ? days.reduce((s, di) => s + f[di], 0) / days.length : null };
+}
+/* исходное деление считается заново только при смене месяца или допущений; текущее — по изменённым складам */
+function omAllStats(c){
+  const key = omPick + JSON.stringify(c);
+  if (om.cache.baseKey !== key){
+    om.cache.base = Object.fromEntries(om.wh.map(w => [w, omStats(om.base, w, c, false)]));
+    om.cache.baseKey = key;
+    om.wh.forEach(w => om.cache.dirty.add(w));
+  }
+  om.cache.dirty.forEach(w => { om.cache.cur[w] = omStats(om.assign, w, c, true); });
+  om.cache.dirty.clear();
+  return { B:om.cache.base, S:om.cache.cur };
+}
+
+/* ---------- карта ---------- */
+async function omMountMap(){
+  const L = await loadLeaflet();
+  if (omView) return omView;
+  const map = L.map('om-map', { zoomControl:true }).setView([41, 69], 7);
+  L.tileLayer(OSM_TILES, { maxZoom:19, attribution:OSM_ATTRIBUTION }).addTo(map);
+  /* один холст на всё: второй холст лёг бы поверх точек и забирал щелчки */
+  const renderer = L.canvas({ padding:0.3 });
+  omView = { map, renderer, layer:L.layerGroup().addTo(map), depotLayer:L.layerGroup().addTo(map),
+    addedLayer:L.layerGroup().addTo(map), markers:[], lassoOn:false, lassoPts:null, lassoLine:null, addMode:false };
+  map.on('mousedown', omLassoStart);
+  map.on('mousemove', e => { if (omView.lassoPts){ omView.lassoPts.push(e.latlng); omView.lassoLine.setLatLngs(omView.lassoPts); } });
+  map.on('mouseup', e => omLassoEnd(e.originalEvent));
+  map.on('click', e => { if (omView.addMode) omAddForm(e.latlng); });
+  return omView;
+}
+function omDrawPoints(){
+  const L = window.L;
+  omView.layer.clearLayers();
+  omView.markers = om.C.map((c, i) => {
+    const m = L.circleMarker([c.la, c.lo], { renderer:omView.renderer, radius:4 });
+    m.bindPopup(() => omPopup(i), { maxWidth:340 });
+    m.on('click', e => {
+      if (!(e.originalEvent && e.originalEvent.shiftKey)) return;
+      m.closePopup();
+      if (omSel.has(i)) omSel.delete(i); else omSel.add(i);
+      omStyle(i); omRenderSel();
+    });
+    m.addTo(omView.layer);
+    return m;
+  });
+}
+function omDrawDepots(){
+  const L = window.L;
+  omView.depotLayer.clearLayers();
+  om.depots.forEach((d, k) => {
+    const closed = om.closed.has(d.name);
+    /* значок — узел DOM, а не строка HTML: название склада приходит из базы */
+    const html = h('div', { class:'om-depot' + (closed ? ' closed' : ''), style:`background:${omColor(k)}` }, d.name.slice(0, 1));
+    L.marker([d.lat, d.lng], { zIndexOffset:1000, keyboard:false, icon:L.divIcon({ className:'', iconSize:[26, 26], iconAnchor:[13, 13], html }) })
+      .bindTooltip(h('span', null, 'Склад ' + d.name + (closed ? ' — закрыт' : ''))).addTo(omView.depotLayer);   // строку Leaflet вставил бы как HTML
+  });
+}
+function omDrawAdded(){
+  const L = window.L;
+  omView.addedLayer.clearLayers();
+  om.added.forEach(x => {
+    const k = om.wh.indexOf(x.wh);
+    L.marker([x.lat, x.lng], { zIndexOffset:500, icon:L.divIcon({ className:'', iconSize:[14, 14], iconAnchor:[7, 7],
+      html:h('div', { class:'om-added', style:`background:${omColor(k)}` }) }) })
+      .bindPopup(() => omAddedPopup(x.id), { maxWidth:340 }).addTo(omView.addedLayer);
+  });
+}
+function omPeriodOrders(){
+  om.periodOrders.fill(0);
+  const ds = new Set(omActiveDays());
+  om.C.forEach((c, i) => { let o = 0; for (const [di, k] of c.d) if (ds.has(di)) o += k; om.periodOrders[i] = o; });
+}
+function omStyle(i){
+  const m = omView.markers[i], o = om.periodOrders[i];
+  if (!o){ m.setStyle({ opacity:0, fillOpacity:0 }); m.options.interactive = false; return; }
+  m.options.interactive = true;
+  const moved = om.assign[i] !== om.base[i], sel = omSel.has(i);
+  m.setRadius(Math.min(2.5 + Math.sqrt(o) * 0.8, 11));
+  m.setStyle({ fillColor:omColor(om.assign[i]), fillOpacity:sel ? 1 : 0.8, opacity:1,
+    color:sel || moved ? '#0f172a' : '#ffffff', weight:sel ? 2.5 : moved ? 1.6 : 0.6 });
+}
+function omStyleAll(){ if (omView && om) for (let i = 0; i < om.N; i++) omStyle(i); }
+function omFit(){
+  if (!omView || !om) return;
+  omView.needFit = false;
+  omView.map.invalidateSize();
+  const pts = om.C.map(c => [c.la, c.lo]).concat(om.depots.map(d => [d.lat, d.lng]));
+  if (pts.length) omView.map.fitBounds(window.L.latLngBounds(pts).pad(0.03));
+}
+
+/* ---------- карточки на карте ---------- */
+const omRoadKm = (x, y, k) => { const d = om.depots[k]; return Math.hypot(x - d.lng * om.KX, y - d.lat * OM_KY) * (omCfg().c.road || 1); };
+function omNearestK(x, y, except){
+  let best = -1, bd = Infinity;
+  om.depots.forEach((d, k) => {
+    if (om.closed.has(d.name) || d.name === except) return;
+    const dd = Math.hypot(x - d.lng * om.KX, y - d.lat * OM_KY);
+    if (dd < bd){ bd = dd; best = k; }
+  });
+  return best < 0 ? 0 : best;
+}
+function omTargets(cur, x, y, act){
+  return h('div', { class:'om-row' }, om.wh.map((w, k) => k === cur || om.closed.has(w) ? null :
+    h('button', { class:'btn', type:'button', onclick:() => { omView.map.closePopup(); act(k); } },
+      omDot(k), `${w} · ${int(omRoadKm(x, y, k))} км`)));
+}
+function omPopup(i){
+  const c = om.C[i], k = om.assign[i];
+  const ds = new Set(omActiveDays());
+  let o = 0, kg = 0, dd = 0;
+  for (const [di, cnt, g] of c.d) if (ds.has(di)){ o += cnt; kg += g; dd++; }
+  return h('div', { class:'om-pop' },
+    h('b', null, c.n || 'Без названия'), h('div', { class:'weak' }, `ИД ${c.id} · зона ${c.z || '—'}`),
+    h('div', null, 'Склад: ', h('b', null, om.wh[k]), k !== om.base[i] ? ` (было: ${c.p})` : '',
+      ` · ${int(omRoadKm(om.cx[i], om.cy[i], k))} км по дороге`),
+    h('div', null, `За период: ${int(o)} заказов, ${int(kg)} кг, ${dd} дн. с заказами`),
+    omTargets(k, om.cx[i], om.cy[i], to => omMove([i], to)));
+}
+/* средний заказ периода — подсказка весу нового клиента */
+function omAvgKg(){
+  let o = 0, kg = 0;
+  for (const c of om.C) for (const [, cnt, g] of c.d){ o += cnt; kg += g; }
+  return o ? kg / o : 0;
+}
+function omAddedFields(x){
+  const name = h('input', { type:'text', maxlength:'200', value:x.name, 'aria-label':'Название клиента' });
+  const ord = h('input', { type:'number', min:'0.1', step:'0.1', value:String(x.orders), 'aria-label':'Заказов в рабочий день' });
+  const kg = h('input', { type:'number', min:'0', step:'1', value:String(Math.round(x.kg)), 'aria-label':'кг в рабочий день' });
+  const err = h('div', { class:'om-err' });
+  const read = () => {
+    const v = { name:name.value.trim(), orders:n(ord.value), kg:n(kg.value) };
+    if (!v.name){ err.textContent = 'Впишите название.'; return null; }
+    if (v.orders === null || !(v.orders > 0 && v.orders <= OM_ADDED_ORDERS_MAX)){ err.textContent = `Заказов в день — больше нуля и не больше ${OM_ADDED_ORDERS_MAX}.`; return null; }
+    if (v.kg === null || !(v.kg >= 0 && v.kg <= OM_ADDED_KG_MAX)){ err.textContent = `Вес в день — число от 0 до ${int(OM_ADDED_KG_MAX)} кг.`; return null; }
+    return v;
+  };
+  return { nodes:[h('label', null, 'Название', name), h('label', null, 'Заказов в день', ord), h('label', null, 'кг в день', kg)],
+    read, err, focus:() => name.focus() };
+}
+function omAddForm(ll){
+  const k0 = omNearestK(ll.lng * om.KX, ll.lat * OM_KY);
+  const avg = omAvgKg();
+  const f = omAddedFields({ name:'', orders:1, kg:avg });
+  const sel = h('select', { 'aria-label':'Склад' }, om.wh.map((w, k) => om.closed.has(w) ? null :
+    h('option', { value:w, selected:k === k0 ? true : null }, w)));
+  const ok = () => {
+    const v = f.read(); if (!v) return;
+    omPush();
+    om.added.push({ id:'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name:v.name, lat:+ll.lat.toFixed(6), lng:+ll.lng.toFixed(6), wh:sel.value, orders:v.orders, kg:v.kg });
+    om.cache.dirty.add(sel.value);
+    omView.map.closePopup(); omSetAddMode(false); omDrawAdded(); omRefresh();
+  };
+  const box = h('div', { class:'om-pop' }, h('b', null, 'Новый клиент'), ...f.nodes, h('label', null, 'Склад', sel), f.err,
+    h('div', { class:'weak' }, `Средний заказ периода — ${int(avg)} кг.`),
+    h('div', { class:'om-row' }, h('button', { class:'btn primary', type:'button', onclick:ok }, 'Добавить'),
+      h('button', { class:'btn', type:'button', onclick:() => { omView.map.closePopup(); omSetAddMode(false); } }, 'Отмена')));
+  window.L.popup({ maxWidth:340 }).setLatLng(ll).setContent(box).openOn(omView.map);
+  f.focus();
+}
+function omAddedPopup(id){
+  const x = om.added.find(a => a.id === id);
+  if (!x) return h('div', null, 'Клиент удалён.');
+  const k = om.wh.indexOf(x.wh);
+  const f = omAddedFields(x);
+  const save = () => {
+    const v = f.read(); if (!v) return;
+    omPush(); Object.assign(x, v); om.cache.dirty.add(x.wh);
+    omView.map.closePopup(); omDrawAdded(); omRefresh();
+  };
+  const del = () => {
+    if (!confirm(`Удалить добавленного клиента «${x.name}»?`)) return;
+    omPush(); om.added = om.added.filter(a => a !== x); om.cache.dirty.add(x.wh);
+    omView.map.closePopup(); omDrawAdded(); omRefresh();
+  };
+  return h('div', { class:'om-pop' }, h('b', null, x.name), h('div', { class:'weak' }, 'Добавлен вручную · склад ', h('b', null, x.wh)),
+    ...f.nodes, f.err,
+    h('div', { class:'om-row' }, h('button', { class:'btn primary', type:'button', onclick:save }, 'Сохранить'),
+      h('button', { class:'btn', type:'button', onclick:del }, 'Удалить')),
+    omTargets(k, x.lng * om.KX, x.lat * OM_KY, to => {
+      omPush(); om.cache.dirty.add(x.wh); x.wh = om.wh[to]; om.cache.dirty.add(x.wh); omDrawAdded(); omRefresh();
+    }));
+}
+function omSetAddMode(on){
+  if (on && om.added.length >= OM_ADDED_MAX){ say('msg-om', `В варианте уже ${OM_ADDED_MAX} добавленных клиентов — больше нельзя.`, 'info'); on = false; }
+  omView.addMode = on;
+  if (on && omView.lassoOn) omSetLasso(false);
+  $('om-add').setAttribute('aria-pressed', String(on));
+  $('om-map').classList.toggle('pick', on || omView.lassoOn);
+}
+
+/* ---------- правки ---------- */
+function omPush(){
+  omHist.push({ assign:Int8Array.from(om.assign), added:om.added.map(x => ({ ...x })), closed:new Set(om.closed) });
+  if (omHist.length > OM_HISTORY_MAX) omHist.shift();
+}
+function omMove(ids, k){
+  const list = [...ids].filter(i => om.assign[i] !== k);
+  if (!list.length) return;
+  omPush();
+  for (const i of list){ om.cache.dirty.add(om.wh[om.assign[i]]); om.assign[i] = k; }
+  om.cache.dirty.add(om.wh[k]);
+  omRefresh();
+}
+function omSetOpen(w, open){
+  if (!open && om.wh.filter(x => !om.closed.has(x)).length <= 1){ say('msg-om', 'Должен остаться хотя бы один открытый склад.', 'info'); omRefresh(); return; }
+  omPush();
+  if (open) om.closed.delete(w);
+  else {
+    om.closed.add(w);
+    const k = om.wh.indexOf(w);
+    for (let i = 0; i < om.N; i++) if (om.assign[i] === k){ om.assign[i] = omNearestK(om.cx[i], om.cy[i], w); om.cache.dirty.add(om.wh[om.assign[i]]); }
+    for (const x of om.added) if (x.wh === w){ x.wh = om.wh[omNearestK(x.lng * om.KX, x.lat * OM_KY, w)]; om.cache.dirty.add(x.wh); }
+  }
+  om.cache.dirty.add(w);
+  omDrawDepots(); omDrawAdded(); omRefresh();
+}
+
+/* ---------- обводка ---------- */
+function omSetLasso(on){
+  omView.lassoOn = on;
+  if (on && omView.addMode) omSetAddMode(false);
+  $('om-lasso').setAttribute('aria-pressed', String(on));
+  $('om-map').classList.toggle('pick', on || omView.addMode);
+  if (on) omView.map.dragging.disable(); else omView.map.dragging.enable();
+}
+function omLassoStart(e){
+  if (!omView.lassoOn || (e.originalEvent && e.originalEvent.button !== 0)) return;
+  omView.lassoPts = [e.latlng];
+  omView.lassoLine = window.L.polyline(omView.lassoPts, { renderer:omView.renderer, interactive:false,
+    color:'#0f172a', weight:1.5, dashArray:'4 4' }).addTo(omView.map);
+}
+/* кнопку отпустили над панелью или за окном — обводка тоже заканчивается */
+function omLassoEnd(ev){
+  if (!omView || !omView.lassoPts) return;
+  const poly = omView.lassoPts.map(p => [p.lng, p.lat]);
+  omView.map.removeLayer(omView.lassoLine);
+  omView.lassoPts = null; omView.lassoLine = null;
+  omSetLasso(false);
+  if (poly.length < 3 || !om) return;
+  if (!(ev && ev.shiftKey)) omSel = new Set();   // с Shift — добавить к выделенному
+  om.C.forEach((c, i) => { if (om.periodOrders[i] && omInside(c.lo, c.la, poly)) omSel.add(i); });
+  omStyleAll(); omRenderSel();
+}
+function omInside(x, y, poly){
+  let r = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++){
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) r = !r;
+  }
+  return r;
+}
+
+/* ---------- панель ---------- */
+function omDelta(cur, base, digits){
+  const x = cur - base, eps = Math.pow(10, -digits) / 2;
+  if (Math.abs(x) < eps) return h('span', { class:'om-d zero' }, '0');
+  return h('span', { class:'om-d ' + (x > 0 ? 'up' : 'down') }, (x > 0 ? '+' : '−') + (digits ? km(Math.abs(x)) : int(Math.abs(x))));
+}
+function omRenderWh(){
+  const { c, missing } = omCfg();
+  if (missing.length){
+    put('om-wh', emptyBox('Оценка не считается', 'В настройках нет ключей: ' + missing.join(', ') + '.'));
+    return;
+  }
+  const { B, S } = omAllStats(c);
+  const days = omActiveDays();
+  const nd = days.length || 1;
+  const months = new Set(days.map(di => om.days[di].slice(0, 7))).size || 1;
+  const rows = om.depots.map((d, k) => {
+    const s = S[d.name], b = B[d.name];
+    return { name:d.name, k, s, b, gsm:s.km * d.rate / months / 1e6, bgsm:b.km * d.rate / months / 1e6 };
+  });
+  const tot = rows.reduce((t, r) => ({ name:'Всего', total:true, s:{ clients:t.s.clients + r.s.clients, orders:t.s.orders + r.s.orders,
+    kg:t.s.kg + r.s.kg, cars:t.s.cars + r.s.cars, km:t.s.km + r.s.km, fact:(t.s.fact || 0) + (r.s.fact || 0) },
+    b:{ km:t.b.km + r.b.km }, gsm:t.gsm + r.gsm, bgsm:t.bgsm + r.bgsm }),
+    { s:{ clients:0, orders:0, kg:0, cars:0, km:0, fact:0 }, b:{ km:0 }, gsm:0, bgsm:0 });
+  put('om-wh', table([
+    { t:'', v:r => r.name, f:(v, r) => r.total ? '' : h('input', { type:'checkbox', checked:om.closed.has(r.name) ? null : true,
+      'aria-label':'Склад ' + r.name + ' открыт', title:'Склад открыт', onchange:e => omSetOpen(r.name, e.target.checked) }) },
+    { t:'Склад', v:r => r.name, f:(v, r) => r.total ? v : h('span', null, omDot(r.k), v) },
+    { t:'Клиен­тов', v:r => r.s.clients, num:true, f:int },
+    { t:'Заказов', v:r => r.s.orders / nd, num:true, f:int },
+    { t:'кг', v:r => r.s.kg / nd, num:true, f:int },
+    { t:'Машин (факт)', tip:'оценка модели в среднем; в скобках — по архиву', v:r => r.s.cars / nd, num:true,
+      f:(v, r) => h('span', { title:r.total ? null : `в пиковый день — ${r.s.maxCars}` }, km(v),
+        r.s.fact !== null && r.s.fact !== undefined ? h('span', { class:'weak' }, ` (${km(r.s.fact)})`) : null) },
+    { t:'км', v:r => r.s.km / nd, num:true, f:(v, r) => h('span', null, int(v), omDelta(v, r.b.km / nd, 0)) },
+    { t:'ГСМ, млн/мес', v:r => r.gsm, num:true, f:(v, r) => h('span', { title:`было ${km(r.bgsm)}` }, km(v), omDelta(v, r.bgsm, 1)) },
+  ], rows, { total:tot }));
+}
+function omRenderSel(){
+  const nSel = omSel.size;
+  $('om-sel-n').textContent = nSel ? `${int(nSel)} клиентов` : '';
+  if (!nSel){
+    $('om-sel-info').textContent = 'Обведите клиентов на карте или щёлкните точки с Shift.';
+    $('om-sel-to').replaceChildren();
+    return;
+  }
+  const ds = new Set(omActiveDays()), nd = ds.size || 1, by = new Map();
+  let o = 0, kg = 0;
+  omSel.forEach(i => {
+    by.set(om.assign[i], (by.get(om.assign[i]) || 0) + 1);
+    for (const [di, cnt, g] of om.C[i].d) if (ds.has(di)){ o += cnt; kg += g; }
+  });
+  $('om-sel-info').replaceChildren(`${km(o / nd)} заказов и ${int(kg / nd)} кг в рабочий день · сейчас: `,
+    ...[...by].flatMap(([k, cnt], j) => [j ? ', ' : '', omDot(k), `${om.wh[k]} ${int(cnt)}`]));
+  $('om-sel-to').replaceChildren(...om.wh.map((w, k) => om.closed.has(w) ? null :
+    h('button', { class:'btn', type:'button', onclick:() => omMove(omSel, k) }, omDot(k), '→ ' + w)).filter(Boolean));
+}
+function omRenderZones(){
+  const ds = new Set(omActiveDays()), nd = ds.size || 1, info = new Map();
+  om.C.forEach((c, i) => {
+    if (!om.periodOrders[i]) return;
+    let z = info.get(c.z);
+    if (!z) info.set(c.z, z = { zone:c.z, n:0, o:0, w:new Set(), ids:[] });
+    z.n++; z.o += om.periodOrders[i]; z.w.add(om.assign[i]); z.ids.push(i);
+  });
+  const rows = [...info.values()].sort((a, b) => a.zone.localeCompare(b.zone, 'ru', { numeric:true }));
+  put('om-zones', table([
+    { t:'Зона', v:r => r.zone || '—' },
+    { t:'Клиентов', v:r => r.n, num:true, f:int },
+    { t:'Заказов в день', v:r => r.o / nd, num:true, f:km },
+    { t:'Склад', v:r => r.w.size === 1 ? om.wh[[...r.w][0]] : 'смешано', f:(v, r) => {
+      const one = r.w.size === 1 ? [...r.w][0] : -1;
+      return h('select', { 'aria-label':'Склад зоны ' + r.zone, onchange:e => omMove(r.ids, om.wh.indexOf(e.target.value)) },
+        one < 0 ? h('option', { value:'', selected:true, disabled:true }, 'смешано') : null,
+        om.wh.map((w, k) => om.closed.has(w) && k !== one ? null : h('option', { value:w, selected:k === one ? true : null }, w)));
+    } },
+  ], rows, { empty:'Зон нет' }));
+}
+function omRenderCfg(){
+  const box = $('om-cfg');
+  box.replaceChildren(...OM_CFG.flatMap(([key, k, title]) => {
+    const v = Object.hasOwn(omCfgUi, k) ? omCfgUi[k] : cfg(key);
+    return [h('label', { for:'om-cfg-' + k }, title),
+      h('input', { id:'om-cfg-' + k, type:'number', min:'0', step:'any', value:v === null ? '' : String(v),
+        onchange:e => {
+          const x = n(e.target.value);
+          if (!(x > 0)){ e.target.value = Object.hasOwn(omCfgUi, k) ? omCfgUi[k] : (cfg(key) ?? ''); return; }
+          if (x === cfg(key)) delete omCfgUi[k]; else omCfgUi[k] = x;
+          if (om){ omDirtyAll(); omRefresh(); }
+        } })];
+  }));
+}
+function omRenderMonths(){
+  const box = $('om-months');
+  const months = om ? omMonthsBetween(om.range.from, om.range.to) : [];
+  box.replaceChildren(...(months.length > 1 ? [['', 'Весь период'], ...months.map(m => [m, omMonthName(m)])] : [])
+    .map(([m, t]) => h('button', { class:'pill', type:'button', 'data-month':m, 'aria-pressed':String(omPick === m) }, t)));
+}
+function omRenderPeriodSelects(from, to){
+  const fill = (id, val) => $(id).replaceChildren(...omMonthsAll.map(m => h('option', { value:m, selected:m === val ? true : null }, omMonthName(m))));
+  fill('om-from', from || (om ? om.range.from : '')); fill('om-to', to || (om ? om.range.to : ''));
+}
+function omRenderScn(){
+  $('om-scn').replaceChildren(h('option', { value:'' }, 'Исходное деление (без правок)'),
+    ...[...omScnList].sort((a, b) => byText(a.name, b.name)).map(s => h('option', { value:String(s.id) }, s.name)));
+  $('om-scn').value = omScn ? String(omScn.id) : '';
+  $('om-rename').disabled = $('om-del').disabled = !omScn;
+  $('om-scn-info').textContent = omScn
+    ? `Сохранил ${omScn.updated_by || '—'} ${dt(omScn.updated_at)}, версия ${omScn.version}.` + (omScn.note ? ' ' + omScn.note : '')
+    : 'Склады — как в архиве. Правки можно сохранить как новый вариант.';
+  $('om-dirty').hidden = !omDirty();
+}
+function omRefresh(){
+  if (!om) return;
+  omRenderWh(); omStyleAll(); omRenderSel(); omRenderZones(); omRenderScn();
+  let moved = 0, mo = 0;
+  for (let i = 0; i < om.N; i++) if (om.assign[i] !== om.base[i]){ moved++; mo += om.periodOrders[i]; }
+  const nd = omActiveDays().length || 1;
+  const noGps = Object.entries(om.noGps).map(([p, cnt]) => `${p} ${int(cnt)}`).join(', ');
+  $('om-moved').textContent = (moved ? `Перенесено клиентов: ${int(moved)} (${km(mo / nd)} заказов в рабочий день).` : 'Клиенты — у своих складов.')
+    + (om.added.length ? ` Добавлено вручную: ${om.added.length}.` : '')
+    + (noGps ? ` Без координат, не на карте (заказов за период): ${noGps}.` : '');
+  $('om-undo').disabled = !omHist.length;
+}
+
+/* ---------- загрузка ---------- */
+async function omShow(){
+  if (omView) setTimeout(() => { if (!omView) return; omView.map.invalidateSize(); if (omView.needFit) omFit(); }, 0);
+  if (omStarted) return;
+  omStarted = true;
+  const seq = ++omSeq;
+  say('msg-om', 'Загружаю заказы…', 'info');
+  try {
+    const [first, last, list] = await Promise.all([
+      api('ord_days?select=day&order=day.asc&limit=1'), api('ord_days?select=day&order=day.desc&limit=1'), omFetchList()]);
+    if (seq !== omSeq) return;
+    omScnList = list;
+    omRenderCfg();
+    if (!first.length){
+      omMonthsAll = []; omRenderPeriodSelects(); omRenderScn();
+      say('msg-om', 'Заказов в базе нет — загрузите архив Smartup на вкладке «Загрузка».', 'info');
+      return;
+    }
+    omMonthsAll = omMonthsBetween(first[0].day.slice(0, 7), last[0].day.slice(0, 7));
+    const from = omMonthsAll[Math.max(0, omMonthsAll.length - OM_MONTHS_DEFAULT)], to = omMonthsAll.at(-1);
+    omRenderPeriodSelects(from, to);
+    if (!await omLoad(from, to) && !om) omStarted = false;   // не загрузилось — при следующем открытии ещё раз
+  } catch(e){
+    if (seq !== omSeq) return;
+    omStarted = false;   // при следующем открытии вкладки — ещё попытка
+    say('msg-om', 'Карта заказов не загрузилась: ' + e.message, 'err');
+  }
+}
+/* true — период загружен и нарисован */
+async function omLoad(from, to){
+  if (!from || !to || from > to){ say('msg-om', 'Первый месяц — не позже последнего.', 'err'); return false; }
+  const seq = ++omSeq;
+  $('om-load').disabled = true;
+  say('msg-om', 'Загружаю заказы…', 'info');
+  try {
+    const [d] = await Promise.all([api('rpc/ord_map_data', { method:'POST', body:{ p_from:from + '-01', p_to:omMonthEnd(to) } }), omMountMap()]);
+    if (seq !== omSeq) return false;
+    const work = om ? omData() : null;   // правки переходят на новый период — снятые после ответа, с тем, что успели поправить
+    om = omBuild(d, { from, to });
+    if (Array.isArray(d.months) && d.months.length) omMonthsAll = d.months;
+    omPick = '';
+    omApplySaved(work);
+    omPeriodOrders();
+    omDrawPoints(); omDrawDepots(); omDrawAdded();
+    omRenderMonths(); omRenderPeriodSelects(from, to);
+    omRefresh();
+    if ($('p-om').hidden) omView.needFit = true; else omFit();   // в скрытой вкладке у карты нет размера
+    say('msg-om', om.N ? '' : 'За выбранные месяцы заказов с координатами нет.', 'info');
+    return true;
+  } catch(e){
+    if (seq === omSeq) say('msg-om', 'Заказы не загрузились: ' + e.message, 'err');
+    return false;
+  } finally {
+    if (seq === omSeq) $('om-load').disabled = false;
+  }
+}
+
+/* ---------- варианты ---------- */
+const OM_SCN_META = 'id,name,note,version,updated_by,updated_at';
+const omFetchList = () => api(`ord_scenarios?select=${OM_SCN_META}&order=name`);
+function omScnError(e){
+  if (/^409/.test(e.message) || /duplicate key|23505/.test(e.message)) return 'Вариант с таким названием уже есть — выберите другое.';
+  return e.message;
+}
+async function omOpenScn(id){
+  if (omDirty() && !confirm('Есть несохранённые правки. Открыть другой вариант без них?')){ omRenderScn(); return; }
+  const seq = ++omScnSeq;
+  try {
+    let row = null;
+    if (id){
+      const rows = await api(`ord_scenarios?id=eq.${q(id)}&select=${OM_SCN_META},data`);
+      if (!rows.length) throw new Error('Вариант не найден — возможно, его удалили.');
+      row = rows[0];
+    }
+    if (seq !== omScnSeq){ omRenderScn(); return; }
+    omScn = row;
+    if (om){ omApplySaved(null); omDrawDepots(); omDrawAdded(); omRefresh(); } else omRenderScn();
+    say('msg-om', '');
+  } catch(e){
+    if (seq === omScnSeq) say('msg-om', e.message, 'err');
+    omRenderScn();
+  }
+}
+/* запись варианта по одной за раз; кнопки на это время выключены */
+async function omWrite(fn){
+  if (omBusy || !om) return;
+  omBusy = true;
+  const btns = ['om-save', 'om-save-as', 'om-rename', 'om-del', 'om-scn'].map($);
+  btns.forEach(b => { b.disabled = true; });
+  try { await fn(); }
+  finally { omBusy = false; btns.forEach(b => { b.disabled = false; }); omRenderScn(); }
+}
+/* список вариантов после записи: его сбой — не сбой записи */
+async function omReloadList(){
+  try { omScnList = await omFetchList(); }
+  catch(e){ say('msg-om', 'Записано, но список вариантов не обновился: ' + e.message + ' Обновите страницу.', 'err'); return false; }
+  return true;
+}
+const omSaveAs = () => omWrite(async () => {
+  const name = (prompt('Название нового варианта:', omScn ? omScn.name + ' (копия)' : '') || '').trim();
+  if (!name) return;
+  const data = omData(), sig = omSig(data);   // что ушло в базу — то и сохранено, правки во время записи остаются несохранёнными
+  try {
+    const rows = await api(`ord_scenarios?select=${OM_SCN_META},data`, { method:'POST', body:{ name, data }, prefer:'return=representation' });
+    omScn = rows[0]; omSavedSig = sig;
+  } catch(e){ say('msg-om', 'Не сохранено: ' + omScnError(e), 'err'); return; }
+  if (await omReloadList()) say('msg-om', `Вариант «${omScn.name}» сохранён.`, 'ok');
+  omRefresh();
+});
+/* сохранение с проверкой версии: вариант, изменённый после открытия, молча не перезаписывается.
+   forced — перезаписали чужую правку после вопроса */
+async function omPatch(body, label){
+  const path = `ord_scenarios?id=eq.${q(omScn.id)}&select=${OM_SCN_META},data`;
+  const rows = await api(path + `&version=eq.${q(omScn.version)}`, { method:'PATCH', body, prefer:'return=representation' });
+  if (rows.length) return { row:rows[0], forced:false };
+  const now = await api(`ord_scenarios?id=eq.${q(omScn.id)}&select=${OM_SCN_META}`);
+  if (!now.length){
+    say('msg-om', 'Этот вариант уже удалили. Сохраните правки как новый — «Сохранить как…».', 'err');
+    return null;
+  }
+  const x = now[0];
+  if (!confirm(`Вариант «${x.name}» изменил ${x.updated_by || 'кто-то'} ${dt(x.updated_at)} — после того как вы его открыли. ${label}?`)) return null;
+  const again = await api(path, { method:'PATCH', body, prefer:'return=representation' });
+  if (!again.length) throw new Error('вариант не найден');
+  return { row:again[0], forced:true };
+}
+const omSave = () => omScn ? omWrite(async () => {
+  const data = omData(), sig = omSig(data);
+  try {
+    const r = await omPatch({ data }, 'Перезаписать его вашими правками');
+    if (!r) return;
+    omScn = r.row; omSavedSig = sig;
+  } catch(e){ say('msg-om', 'Не сохранено: ' + omScnError(e), 'err'); return; }
+  if (await omReloadList()) say('msg-om', `Вариант «${omScn.name}» сохранён.`, 'ok');
+  omRefresh();
+}) : omSaveAs();
+const omRename = () => omScn ? omWrite(async () => {
+  const name = (prompt('Новое название варианта:', omScn.name) || '').trim();
+  if (!name || name === omScn.name) return;
+  try {
+    const r = await omPatch({ name }, 'Всё равно переименовать');
+    if (!r) return;
+    /* переименование не сохраняет правки окна. Если в базе чужие правки (forced), версия остаётся прежней —
+       следующее «Сохранить» снова спросит, перезаписывать ли их */
+    omScn = r.forced ? { ...r.row, data:omScn.data, version:omScn.version } : r.row;
+  } catch(e){ say('msg-om', 'Не переименовано: ' + omScnError(e), 'err'); return; }
+  if (await omReloadList()) say('msg-om', `Вариант переименован: «${omScn.name}».`, 'ok');
+}) : undefined;
+const omDelete = () => omScn ? omWrite(async () => {
+  if (!confirm(`Удалить вариант «${omScn.name}» для всех? Вернуть его будет нельзя.`)) return;
+  const name = omScn.name;
+  try {
+    await api(`ord_scenarios?id=eq.${q(omScn.id)}`, { method:'DELETE' });
+  } catch(e){ say('msg-om', 'Не удалено: ' + e.message, 'err'); return; }
+  omScn = null;
+  omSavedSig = omSig({ assign:{}, added:[], closed:[] });
+  if (await omReloadList()) say('msg-om', `Вариант «${name}» удалён. Правки остались на карте — их можно сохранить как новый вариант.`, 'ok');
+  omRefresh();
+}) : undefined;
+function omCsv(){
+  if (!om) return;
+  const ds = new Set(omActiveDays());
+  const rows = [];
+  om.C.forEach((c, i) => {
+    if (om.assign[i] === om.base[i]) return;
+    let o = 0, kg = 0;
+    for (const [di, cnt, g] of c.d) if (ds.has(di)){ o += cnt; kg += g; }
+    rows.push({ id:c.id, n:c.n, z:c.z, from:c.p, to:om.wh[om.assign[i]], o, kg, km:omRoadKm(om.cx[i], om.cy[i], om.assign[i]) });
+  });
+  om.added.forEach(x => rows.push({ id:'', n:x.name + ' (добавлен)', z:'', from:'', to:x.wh, o:x.orders * ds.size, kg:x.kg * ds.size,
+    km:omRoadKm(x.lng * om.KX, x.lat * OM_KY, om.wh.indexOf(x.wh)) }));
+  csvTables.om = { file:`perenos-klientov-${(omScn && omScn.name) || 'karta'}.csv`.replace(/[\\/:*?"<>|]+/g, '_'), rows, cols:[
+    { t:'ИД клиента', v:r => r.id }, { t:'Клиент', v:r => r.n }, { t:'Зона', v:r => r.z }, { t:'Было', v:r => r.from },
+    { t:'Стало', v:r => r.to }, { t:'Заказов за период', v:r => r.o }, { t:'кг за период', v:r => Math.round(r.kg) },
+    { t:'км до склада по дороге', v:r => Math.round(r.km) }] };
+  downloadCsv('om');
+}
+function omReset(){
+  omSeq++; omScnSeq++; omStarted = false; omBusy = false;
+  ['om-load', 'om-save', 'om-save-as', 'om-rename', 'om-del', 'om-scn'].forEach(id => { $(id).disabled = false; });
+  try { if (omView) omView.map.remove(); } catch(e){ /* карта уходит вместе с данными, дальше чистим */ }
+  omView = null; om = null; omScn = null; omScnList = []; omSel = new Set(); omHist = []; omCfgUi = {}; omPick = '';
+  omMonthsAll = []; omSavedSig = '';
+  ['om-wh', 'om-zones', 'om-months', 'om-from', 'om-to', 'om-scn', 'om-sel-to', 'om-cfg'].forEach(id => $(id).replaceChildren());
+  ['om-scn-info', 'om-sel-info', 'om-sel-n', 'om-moved'].forEach(id => { $(id).textContent = ''; });
+  $('om-dirty').hidden = true;
+  say('msg-om', '');
+}
+
+/* ============ загрузка архива заказов Smartup ============ */
+const ORD_MAX_BYTES = 60e6, ORD_MAX_UNPACKED = 400e6;   // архив за год — 25 МБ, лист распаковывается в ~160 МБ
+const ORD_COLS = { zone:'Рабочая зона', client:'Клиент', id:'ИД клиента', gps:'GPS координаты', vehicle:'Автотранспорт',
+  exp:'Экспедитор', kg:'Вес брутто', project:'Проект', date:'Дата доставки', refusal:'Наличие отказа', amount:'Сумма' };
+let ordDraft = null, ordBusy = false;
+
+function ordDate(v){
+  if (typeof v === 'number' && v > 20000 && v < 80000)   // дата Excel числом
+    return new Date(Date.UTC(1899, 11, 30) + Math.floor(v) * 864e5).toISOString().slice(0, 10);
+  const s = String(v ?? '').trim();
+  let m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(s), iso = null;
+  if (m) iso = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  else if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s))) iso = m[0];
+  /* 31.02 или 13-й месяц — не дата: база отвергла бы весь месяц */
+  const d = iso && new Date(iso + 'T00:00:00Z');
+  return d && !isNaN(d) && d.toISOString().slice(0, 10) === iso ? iso : null;
+}
+/* число из ячейки: «1 234,5» в выгрузке бывает текстом */
+function ordNum(v){
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  const t = String(v ?? '').replace(/[\s\u00a0]/g, '').replace(',', '.');
+  return t === '' ? 0 : n(t);
+}
+/* «lat,lng,zoom»; заглушка и точка дальше порога от своего склада — не координаты */
+function ordGps(v, depot, maxKm){
+  const p = String(v ?? '').split(',');
+  const pt = latLng(p[0], p[1]);
+  if (!pt) return null;
+  if (Math.abs(pt.lat - OM_PLACEHOLDER[0]) < 1e-4 && Math.abs(pt.lng - OM_PLACEHOLDER[1]) < 1e-4) return null;
+  if (maxKm > 0 && haversineKm(pt, depot) > maxKm) return null;
+  return [Math.round(pt.lat * 1e6) / 1e6, Math.round(pt.lng * 1e6) / 1e6];
+}
+function ordFindTable(book){
+  for (const rows of Object.values(book.sheets)){
+    for (let r = 0; r < Math.min(10, rows.length); r++){
+      const hdr = (rows[r] || []).map(x => String(x ?? '').trim());
+      const col = {};
+      if (Object.entries(ORD_COLS).every(([k, name]) => (col[k] = hdr.indexOf(name)) >= 0)) return { rows:rows.slice(r + 1), col };
+    }
+  }
+  throw new Error('В файле нет колонок архива заказов Smartup: ' + Object.values(ORD_COLS).join(', ') + '.');
+}
+function ordParse(book, depots, file){
+  const maxKm = cfg('ord_gps_max_km');
+  if (!(maxKm > 0)) throw new Error('В настройках нет ord_gps_max_km — без него нельзя отсеять ошибочные координаты.');
+  const branch = new Map(depots.filter(d => d.is_branch && latLng(d.lat, d.lng)).map(d => [d.name, { lat:d.lat, lng:d.lng }]));
+  const { rows, col } = ordFindTable(book);
+  const months = new Map(), skipped = new Map();
+  let bad = 0;
+  for (const r of rows){
+    if (!r) continue;
+    const p = String(r[col.project] ?? '').trim();
+    if (!p) continue;
+    const dep = branch.get(p);
+    if (!dep){ skipped.set(p, (skipped.get(p) || 0) + 1); continue; }
+    const day = ordDate(r[col.date]);
+    const idRaw = r[col.id];
+    /* числом без потерь Excel хранит только до 2^53 — длиннее ИД уже искажён в файле */
+    const id = typeof idRaw === 'number' ? (Number.isSafeInteger(idRaw) && idRaw > 0 ? String(idRaw) : '') : String(idRaw ?? '').trim();
+    const kgRow = ordNum(r[col.kg]), amountRow = ordNum(r[col.amount]);
+    if (!day || !/^\d{1,18}$/.test(id) || kgRow === null || amountRow === null){ bad++; continue; }
+    const ym = day.slice(0, 7);
+    let M = months.get(ym);
+    if (!M) months.set(ym, M = { month:ym, from:day, to:day, clients:new Map(), days:new Map(), veh:new Map() });
+    if (day < M.from) M.from = day;
+    if (day > M.to) M.to = day;
+    const key = id + '|' + p;
+    let cl = M.clients.get(key);
+    if (!cl) M.clients.set(key, cl = [id, p, String(r[col.client] ?? '').slice(0, 300), String(r[col.zone] ?? '').slice(0, 200), null, null]);
+    if (cl[4] === null){   // координаты — из первой строки клиента, где они годные
+      const g = ordGps(r[col.gps], dep, maxKm);
+      if (g){ cl[4] = g[0]; cl[5] = g[1]; }
+    }
+    const dk = key + '|' + day;
+    let x = M.days.get(dk);
+    if (!x) M.days.set(dk, x = [id, p, day, 0, 0, 0, 0]);
+    x[3]++; x[4] += kgRow; x[5] += String(r[col.refusal] ?? '').trim() === 'Да' ? 1 : 0; x[6] += amountRow;
+    const vk = p + '|' + day;
+    let s = M.veh.get(vk);
+    if (!s) M.veh.set(vk, s = new Set());
+    s.add(String(r[col.vehicle] ?? '').split('|')[0].trim() || 'эксп:' + String(r[col.exp] ?? ''));
+  }
+  const list = [...months.values()].sort((a, b) => byText(a.month, b.month)).map(M => {
+    const clients = [...M.clients.values()];
+    const noCoord = new Set(clients.filter(c => c[4] === null).map(c => c[0] + '|' + c[1]));
+    const days = [...M.days.values()].map(x => [x[0], x[1], x[2], x[3], Math.round(x[4] * 100) / 100, x[5], Math.round(x[6] * 100) / 100]);
+    return { month:M.month, from:M.from, to:M.to, clients, days,
+      vehicles:[...M.veh].map(([k, s]) => { const [p, d] = k.split('|'); return [p, d, s.size]; }),
+      projects:[...new Set(clients.map(c => c[1]))].sort(byText),
+      orders:days.reduce((t, x) => t + x[3], 0),
+      noGps:days.reduce((t, x) => t + (noCoord.has(x[0] + '|' + x[1]) ? x[3] : 0), 0) };
+  });
+  if (!list.length) throw new Error('В файле нет заказов складов карты (' + [...branch.keys()].join(', ') + ').');
+  return { file, months:list, skipped:[...skipped], bad };
+}
+function ordRenderDraft(){
+  if (!ordDraft){ $('tbl-ord-preview').replaceChildren(); return; }
+  put('tbl-ord-preview', table([
+    { t:'Месяц', v:m => omMonthName(m.month) },
+    { t:'Дни', v:m => `${ruDate(m.from)} – ${ruDate(m.to)}`, mono:true },
+    { t:'Склады', v:m => m.projects.join(', ') },
+    { t:'Клиентов', v:m => m.clients.length, num:true, f:int },
+    { t:'Заказов', v:m => m.orders, num:true, f:int },
+    { t:'Без координат, заказов', v:m => m.noGps, num:true, f:int },
+  ], ordDraft.months));
+}
+async function pickOrdFile(file){
+  if (ordBusy) return;
+  ordBusy = true; ordDraft = null; ordRenderDraft();
+  $('ord-write').disabled = true; $('ord-pick').disabled = true;
+  say('msg-ord', `Разбираю «${file.name}»… файл за год — до минуты.`, 'info');
+  try {
+    const [book, depots] = await Promise.all([
+      readXlsx(file, { maxBytes:ORD_MAX_BYTES, maxUnpacked:ORD_MAX_UNPACKED, what:'архив заказов Smartup' }),
+      api('ord_depots?select=name,lat,lng,is_branch&order=sort')]);
+    ordDraft = ordParse(book, depots, file.name);
+    ordRenderDraft();
+    const skip = ordDraft.skipped.map(([p, cnt]) => `${p} — ${int(cnt)} строк`).join(', ');
+    say('msg-ord', `Разобрано: ${ordDraft.months.length} мес., ${int(ordDraft.months.reduce((t, m) => t + m.orders, 0))} заказов.`
+      + (skip ? ` Не загружаются (такого склада у карты нет): ${skip}.` : '')
+      + (ordDraft.bad ? ` Пропущено строк с неверной датой, ИД клиента, весом или суммой: ${int(ordDraft.bad)}.` : '')
+      + ' Проверьте таблицу и нажмите «Записать в базу».', 'ok');
+    $('ord-write').disabled = false;
+  } catch(e){
+    say('msg-ord', `«${file.name}» не разобран: ${e.message}`, 'err');
+  } finally {
+    ordBusy = false; $('ord-pick').disabled = false;
+  }
+}
+/* по месяцу за вызов: каждый месяц записывается целиком или не записывается */
+async function writeOrd(){
+  if (!ordDraft || ordBusy) return;
+  ordBusy = true;
+  $('ord-write').disabled = true; $('ord-pick').disabled = true;
+  const done = [];
+  try {
+    for (const m of ordDraft.months){
+      say('msg-ord', `Записываю ${omMonthName(m.month)} (${done.length + 1} из ${ordDraft.months.length})…`, 'info');
+      await api('rpc/ord_import', { method:'POST', body:{ p_from:m.from, p_to:m.to, p_file:ordDraft.file,
+        p_clients:m.clients, p_days:m.days, p_vehicles:m.vehicles } });
+      done.push(omMonthName(m.month));
+    }
+    say('msg-ord', `Записано в базу: ${done.join(', ')}. Карта заказов покажет их при следующем открытии периода.`, 'ok');
+    ordDraft = null; ordRenderDraft();
+  } catch(e){
+    const left = ordDraft.months[done.length];
+    say('msg-ord', (done.length ? `Записаны: ${done.join(', ')}. ` : '') + `${left ? omMonthName(left.month) : 'Месяц'} не записан: ${e.message}. Можно повторить — записанные месяцы заменятся, не задвоятся.`, 'err');
+  } finally {
+    ordBusy = false;
+    $('ord-pick').disabled = false; $('ord-write').disabled = !ordDraft;
+  }
+  await loadOrdLoads();
+  omStarted = !!om;   // карты ещё не было — при открытии загрузится заново, с новыми месяцами
+  if (om){
+    try {
+      const [first, last] = await Promise.all([api('ord_days?select=day&order=day.asc&limit=1'), api('ord_days?select=day&order=day.desc&limit=1')]);
+      if (first.length){ omMonthsAll = omMonthsBetween(first[0].day.slice(0, 7), last[0].day.slice(0, 7)); omRenderPeriodSelects(); }
+    } catch(e){ /* список месяцев обновится при следующем «Показать» */ }
+  }
+}
+async function loadOrdLoads(){
+  try {
+    const rows = await api('ord_loads?select=*&order=id.desc&limit=100');
+    put('tbl-ord-loads', table([
+      { t:'Когда', v:r => dt(r.loaded_at), mono:true }, { t:'Кто', v:r => r.loaded_by }, { t:'Файл', v:r => r.file_name },
+      { t:'Дни', v:r => `${ruDate(r.date_from)} – ${ruDate(r.date_to)}`, mono:true }, { t:'Склады', v:r => (r.projects || []).join(', ') },
+      { t:'Клиентов', v:r => r.clients, num:true, f:int }, { t:'Заказов', v:r => r.orders, num:true, f:int },
+      { t:'Без координат', v:r => r.no_gps, num:true, f:int },
+    ], rows, { empty:'Загрузок не было' }));
+  } catch(e){ put('tbl-ord-loads', emptyBox('Журнал не загрузился', e.message)); }
+}
+
 /* ============ разделы (боковая панель) ============ */
-const TABS = ['t-sum', 't-det', 't-an', 't-opt', 't-saas', 't-ref', 't-sync', 't-cfg'];
+const TABS = ['t-sum', 't-det', 't-an', 't-opt', 't-saas', 't-om', 't-ref', 't-sync', 't-cfg'];
 function selectTab(id){
   for (const t of TABS){
     const on = t === id;
@@ -3630,8 +4687,11 @@ function selectTab(id){
   }
   $('page-title').textContent = $(id).getAttribute('aria-label');
   /* загрузка и настройки от периода и города не зависят — фильтры там только мешают */
-  $('filters').hidden = ['t-sync', 't-cfg', 't-an', 't-opt', 't-saas', 't-ref'].includes(id);
+  $('filters').hidden = ['t-sync', 't-cfg', 't-an', 't-opt', 't-saas', 't-om', 't-ref'].includes(id);
   if (routeMap) routeMap.fit();   // карта, нарисованная в скрытой вкладке, получила размер
+  if (!session) return;
+  if (id === 't-om') omShow();          // карта заказов грузится при первом открытии раздела
+  if (id === 't-sync') loadOrdLoads();
 }
 TABS.forEach((t, i) => {
   $(t).addEventListener('click', () => selectTab(t));
@@ -3683,6 +4743,9 @@ async function signOut(reason){
   /* сбой Leaflet при снятии карты не должен прервать выход и оставить чужие данные на экране;
      ссылка на карту к этому моменту уже снята */
   try { dropRouteMap(); } catch(e){ /* карта ушла вместе с блоком, дальше чистим как обычно */ }
+  omReset();
+  ordDraft = null; ordBusy = false; $('ord-write').disabled = true; $('ord-pick').disabled = false; say('msg-ord', '');
+  ['tbl-ord-preview', 'tbl-ord-loads'].forEach(id => $(id).replaceChildren());
   /* на общем компьютере следующий вошедший не должен увидеть чужие данные */
   loadSeq++; detailSeq++;
   settings = {}; settingRows = []; routes = []; syncLog = [];
@@ -3768,6 +4831,53 @@ $('img-files').addEventListener('change', e => {
   if (files.length) pickImgFiles(files);
 });
 $('img-write').addEventListener('click', writeImg);
+/* карта заказов */
+$('om-scn').addEventListener('change', e => omOpenScn(e.target.value));
+$('om-save').addEventListener('click', omSave);
+$('om-save-as').addEventListener('click', omSaveAs);
+$('om-rename').addEventListener('click', omRename);
+$('om-del').addEventListener('click', omDelete);
+$('om-load').addEventListener('click', () => omLoad($('om-from').value, $('om-to').value));
+$('om-months').addEventListener('click', e => {
+  const b = e.target.closest('.pill');
+  if (!b || !om || b.dataset.month === omPick) return;
+  omPick = b.dataset.month;
+  omPeriodOrders();
+  omSel = new Set([...omSel].filter(i => om.periodOrders[i] > 0));   // невидимых в этом месяце не переносить
+  omDirtyAll(); omRenderMonths(); omRefresh();
+  [...$('om-months').querySelectorAll('.pill')].find(x => x.dataset.month === omPick)?.focus();
+});
+$('om-lasso').addEventListener('click', () => { if (omView && om) omSetLasso(!omView.lassoOn); });
+$('om-sel-clear').addEventListener('click', () => { if (!om) return; omSel = new Set(); omStyleAll(); omRenderSel(); });
+$('om-add').addEventListener('click', () => { if (omView && om) omSetAddMode(!omView.addMode); });
+$('om-undo').addEventListener('click', () => {
+  const s = om && omHist.pop();
+  if (!s) return;
+  om.assign = s.assign; om.added = s.added; om.closed = s.closed;
+  omDirtyAll(); omDrawDepots(); omDrawAdded(); omRefresh();
+});
+$('om-reset').addEventListener('click', () => {
+  if (!om) return;
+  omPush();
+  om.assign = Int8Array.from(om.base); om.added = []; om.closed = new Set();
+  omDirtyAll(); omDrawDepots(); omDrawAdded(); omRefresh();
+});
+$('om-nearest').addEventListener('click', () => {
+  if (!om) return;
+  omPush();
+  for (let i = 0; i < om.N; i++) om.assign[i] = omNearestK(om.cx[i], om.cy[i]);
+  omDirtyAll(); omRefresh();
+});
+$('om-csv').addEventListener('click', omCsv);
+document.addEventListener('mouseup', e => omLassoEnd(e));   // кнопку отпустили не над картой
+window.addEventListener('beforeunload', e => { if (omDirty()){ e.preventDefault(); e.returnValue = ''; } });
+$('ord-pick').addEventListener('click', () => $('ord-file').click());
+$('ord-file').addEventListener('change', e => {
+  const f = e.target.files[0];
+  e.target.value = '';   // тот же файл можно выбрать повторно
+  if (f) pickOrdFile(f);
+});
+$('ord-write').addEventListener('click', writeOrd);
 
 /* ============ старт ============ */
 (async function start(){

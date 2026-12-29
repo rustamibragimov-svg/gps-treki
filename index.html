@@ -216,6 +216,24 @@
   .chart.opt svg .hit{fill:transparent;outline:none} .chart.opt svg .hit:hover,.chart.opt svg .hit:focus{fill:var(--hover);opacity:.45}
   .chart.opt svg .hit:focus-visible{stroke:var(--primary);stroke-width:2;opacity:1;fill:transparent}
   .plot{position:relative}
+  /* Карта складов: чем больше водителей, тем темнее зона (одна гамма); число — на белом кружке, поэтому читается на любой */
+  .chart.uz{padding:16px}
+  .chart.uz svg{min-width:680px;max-width:1100px;margin:0 auto}
+  .chart.uz svg .zone{stroke:#fff;stroke-width:1.5;stroke-linejoin:round;opacity:1;cursor:pointer;outline:none}
+  .chart.uz svg .zone.none{fill:#E2E8F0} .chart.uz svg .zone.s1{fill:#D6E4FD} .chart.uz svg .zone.s2{fill:#A9C6FA}
+  .chart.uz svg .zone.s3{fill:#7AA5F5} .chart.uz svg .zone.s4{fill:#4A7FEA} .chart.uz svg .zone.s5{fill:#1E4FBF}
+  .chart.uz svg .pin{cursor:pointer;opacity:1}
+  .chart.uz svg .pin circle{fill:#fff;stroke:#1E3A8A;stroke-width:1.5}
+  .chart.uz svg .pin text{font:600 12px/1 var(--mono);fill:var(--fg);text-anchor:middle}
+  .chart.uz svg .pin text.name{font:600 13px/1 var(--sans);paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+  .chart.uz svg .pin text.name.l{text-anchor:end} .chart.uz svg .pin text.name.r{text-anchor:start}
+  .chart.uz svg .edge{fill:none;stroke:#0F172A;stroke-width:2.5;stroke-linejoin:round;pointer-events:none}
+  .uz-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted-fg);margin-top:10px}
+  .uz-legend span{display:inline-flex;align-items:center;gap:6px}
+  .uz-legend i{width:16px;height:12px;border-radius:3px}
+  .uz-legend i.none{background:#E2E8F0} .uz-legend i.s1{background:#D6E4FD} .uz-legend i.s2{background:#A9C6FA}
+  .uz-legend i.s3{background:#7AA5F5} .uz-legend i.s4{background:#4A7FEA} .uz-legend i.s5{background:#1E4FBF}
+  .opt-tip.uz-tip .tr{grid-template-columns:minmax(82px,auto) 1fr}
   .opt-tip{position:fixed;z-index:5;pointer-events:none;min-width:230px;max-width:300px;background:var(--card);
     border-radius:var(--radius-md);box-shadow:var(--shadow-lg);padding:10px 12px;font-size:12px;line-height:1.35}
   .opt-tip .th{font-weight:600;margin-bottom:6px}
@@ -365,8 +383,9 @@
     .shell{flex-direction:column-reverse}
     .side{width:100%;height:auto;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:none;
       border-top:1px solid #111827;justify-content:space-around}
-    .side .tabs{flex-direction:row;justify-content:space-around;flex:1}
-    .side [role=tab]{width:44px;height:40px}
+    .side .tabs{flex-direction:row;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+    .side [role=tab]{width:44px;height:40px;flex:none}
+    .side [role=tab]:first-child{margin-left:auto} .side [role=tab]:last-child{margin-right:auto}
     .side .spacer,.avatar{display:none}
     .side .me{justify-content:center}
     .topbar{padding:12px 16px}
@@ -407,6 +426,8 @@
       <svg class="i" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></button>
     <button role="tab" id="t-om" aria-controls="p-om" aria-selected="false" aria-label="Карта заказов: склады области" title="Карта заказов">
       <svg class="i" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></button>
+    <button role="tab" id="t-uz" aria-controls="p-uz" aria-selected="false" aria-label="Карта складов: водители и заказы" title="Карта складов">
+      <svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></button>
     <button role="tab" id="t-ref" aria-controls="p-ref" aria-selected="false" aria-label="Справочник: откуда данные и как считается" title="Справочник">
       <svg class="i" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></button>
     <button role="tab" id="t-sync" aria-controls="p-sync" aria-selected="false" aria-label="Загрузка данных" title="Загрузка данных">
@@ -580,10 +601,16 @@
         </div>
       </section>
 
+      <section role="tabpanel" id="p-uz" aria-labelledby="t-uz" hidden>
+        <p class="note" id="note-uz"></p>
+        <div class="chart uz" id="uz-map"></div>
+        <div class="tbl" id="tbl-uz"></div>
+      </section>
+
       <section role="tabpanel" id="p-ref" aria-labelledby="t-ref" hidden>
         <nav class="ref-nav" aria-label="Разделы справочника">
           <a href="#ref-src">Источники данных</a><a href="#ref-checks">Свод и проверки</a><a href="#ref-opt">Оптимизация</a>
-          <a href="#ref-hyp">Гипотеза</a><a href="#ref-om">Карта заказов</a><a href="#ref-regions">Справочник регионов</a><a href="#ref-cfg">Настройки расчёта</a>
+          <a href="#ref-hyp">Гипотеза</a><a href="#ref-om">Карта заказов</a><a href="#ref-uz">Карта складов</a><a href="#ref-regions">Справочник регионов</a><a href="#ref-cfg">Настройки расчёта</a>
           <a href="#ref-caveats">Что держать в уме</a></nav>
 
         <div class="ref-block" id="ref-src">
@@ -601,11 +628,13 @@
               <tr><td>Файл «ГСМ и Амортизация Регионы 2026» (Excel)</td>
                 <td>По каждому региону и месяцу: водителей (= машин), пробег всех машин, сумма за топливо, амортизация</td>
                 <td>Загружается вручную, когда приходит новый файл</td>
-                <td>Оптимизация: «как было» 2025 (км и сколько заплатили). Гипотеза: машины и средний пробег</td></tr>
+                <td>Оптимизация: «как было» 2025 (км и сколько заплатили). Гипотеза: машины и средний пробег. Карта складов: водители</td></tr>
               <tr><td>Путевые листы и ведомости амортизации (Excel)</td><td>Км и дни по водителям за месяцы 2025</td>
                 <td>Загружаются вручную</td><td>Оптимизация: таблица «Машины месяца»</td></tr>
               <tr><td>Цены газа по регионам (Excel)</td><td>Цена 1 м³ метана или пропана в каждом регионе</td>
                 <td>Загружается вручную; новая цена — правка в справочнике регионов</td><td>Ставка топлива за км: Оптимизация (Dextra) и Гипотеза</td></tr>
+              <tr><td>Заказы складов</td><td>Среднее число заказов в день вне сезона и в пик по каждому складу</td>
+                <td>Загружается вручную, когда приходят новые цифры</td><td>Карта складов</td></tr>
               <tr><td>Настройки</td><td>Тариф подписки, НДС, курс, амортизация, цель, рабочие дни, праздники, пороги проверок</td>
                 <td>Меняются в базе без программиста (вкладка «Настройки» показывает все)</td><td>Все разделы</td></tr>
             </tbody></table></div>
@@ -665,6 +694,16 @@
             <li><b>Факт</b> в скобках — машин в день по архиву («Автотранспорт»; без машины — экспедитор). Км модели обычно выше путевых листов — смотрите разницу между вариантами, а не сами км.</li>
             <li><b>ГСМ в месяц:</b> <span class="f">км модели за период × ставка склада / месяцев в периоде</span>.</li>
             <li><b>Вариант</b> хранит только правки: какой клиент какому складу отдан, добавленные вручную клиенты (заказов и кг в рабочий день) и закрытые склады. Он не зависит от периода: открытый за другие месяцы, применяется к клиентам этих месяцев. Сохраняет любой, у кого есть вход; если вариант изменили после того, как вы его открыли, страница спросит, перезаписывать ли.</li>
+          </ul>
+        </div>
+
+        <div class="ref-block" id="ref-uz">
+          <h3>Карта складов: водители и заказы</h3>
+          <ul>
+            <li><b>Водители:</b> последний месяц файла ГСМ, где у склада есть число водителей (месяц подписан в подсказке и в таблице). Где путевых листов больше нет — машины из справочника регионов. В «Гипотезе» машин может быть другое число: там парк из справочника регионов.</li>
+            <li><b>Заказы:</b> среднее в день вне сезона и в пик; сезон — настройки high_season_from и high_season_to. Загружаются вручную (таблица region_orders). <b>Рост:</b> <span class="f">(пик − вне сезона) / вне сезона</span>.</li>
+            <li><b>Зоны примерные:</b> область целиком; где в области два склада — по районам, куда склады фактически возят. Итог — без городов из настройки separate_cities.</li>
+            <li>Границы: geoBoundaries — OpenStreetMap (ODbL) и OCHA (CC BY 3.0 IGO); упрощены и объединены в зоны.</li>
           </ul>
         </div>
 
@@ -1472,6 +1511,11 @@ async function loadHistory(seq){
     apiAll('gsm_region_month?select=region,month,drivers,km,bad_reason&order=region,month')])
     .then(([rows, months]) => ({ rows, months }), error => ({ rows:[], months:[], error }));
   if (!alive()) return false;
+  /* Карта складов: контуры зон и заказы; сбой заказов карту не гасит — водители видны и без них */
+  const [uz, uo] = await Promise.all(['region_zones?select=zone,region,x,y,label_pos,path&order=zone', 'region_orders?select=region,orders_off,orders_peak']
+    .map(q => api(q).then(rows => ({ rows, error:null }), e => ({ rows:[], error:e.message }))));
+  if (!alive()) return false;
+  uzZones = uz.rows; uzError = uz.error; uzOrders = uo.rows; uzOrdersError = uo.error;
   weekRows = wk.rows; weekError = wk.error ? wk.error.message : null;
   optRows = op.rows; optDocs = op.docs; optCars = op.cars; optError = op.error ? op.error.message : null;
   gsmRegions = gr.rows; gsmMonths = gr.months; gsmRegError = gr.error ? gr.error.message : null;
@@ -1485,7 +1529,7 @@ function renderParts(parts){
   if (failed.length) say('msg', 'Часть разделов не отрисовалась — ' + failed.join('; '), 'err');
 }
 function historyParts(){
-  return [['Аналитика', renderAnalytics], ['Оптимизация', renderOptimization], ['Гипотеза', renderSaas], ['Справочник', renderRef]];
+  return [['Аналитика', renderAnalytics], ['Оптимизация', renderOptimization], ['Гипотеза', renderSaas], ['Карта складов', renderUz], ['Справочник', renderRef]];
 }
 function renderAll(){
   renderParts([['Свод', renderSummary], ['Детализация', renderDetail], ...historyParts(), ['Загрузка', renderSync], ['Настройки', renderSettings]]);
@@ -3702,6 +3746,122 @@ for (const id of ['saas-from', 'saas-to']) $(id).addEventListener('change', () =
 });
 $('saas-reset').addEventListener('click', () => { saasUi = null; renderSaas(true); });
 
+/* ============ карта складов: водители и заказы по зонам ============ */
+/* Контуры зон, водители и заказы — из базы (region_zones, gsm_region_month, region_orders): исходник публичный. */
+const UZ_VIEW = '8 8 992 652';               // поле контуров — 1000 × 658, пустые края срезаны
+const UZ_STEPS = [3, 5, 7, 10];              // верхние границы ступеней заливки, водителей; больше последней — самая тёмная
+const UZ_PIN_R = 11;
+let uzZones = [], uzOrders = [], uzError = null, uzOrdersError = null;
+
+const uzStep = v => v === null ? 'none' : 's' + (UZ_STEPS.filter(x => v > x).length + 1);
+const uzSeason = () => ['high_season_from', 'high_season_to'].map(k => String(settings[k] ?? '').split('-').reverse().join('.')).filter(Boolean).join(' – ');
+/* водителей на складе: последний месяц файла ГСМ; путевых листов больше нет — машины из справочника */
+function uzDrivers(reg){
+  if (reg.dextra_pay_from) return { drivers:n(reg.cars), when:'сейчас', noSheets:true, src:`машин в Dextra, путевых листов нет с ${ymName(ym(reg.dextra_pay_from), true)}` };
+  const last = gsmMonths.filter(m => m.region === reg.region && n(m.drivers) > 0 && !m.bad_reason)
+    .reduce((a, b) => !a || b.month > a.month ? b : a, null);
+  return last ? { drivers:n(last.drivers), when:ymName(ym(last.month)), src:'файл ГСМ' } : { drivers:null, when:null, src:null };
+}
+function uzRows(){
+  const sep = separateCities(), orders = new Map(uzOrders.map(o => [o.region, o]));
+  return gsmRegions.map(reg => {
+    const o = orders.get(reg.region) || {}, off = n(o.orders_off), peak = n(o.orders_peak);
+    return { region:reg.region, sep:sep.has(reg.city), ...uzDrivers(reg), off, peak, growth:changePct(peak, off) };
+  }).sort((a, b) => a.sep - b.sep || (b.drivers ?? -1) - (a.drivers ?? -1) || byText(a.region, b.region));
+}
+const uzNoData = v => v === null ? (uzOrdersError ? 'не загрузились' : 'нет данных') : int(v);
+/* zone — строка region_zones, row — склад зоны (null: склада нет или его нет в справочнике) */
+function uzTipNodes({ zone, row }){
+  if (!row) return [h('div', { class:'th' }, zone.zone), h('div', { class:'tn' }, zone.region ? 'склада нет в справочнике регионов' : 'склада нет')];
+  const line = (value, label) => h('div', { class:'tr' }, h('b', null, value), h('span', null, label));
+  return [
+    h('div', { class:'th' }, row.region),
+    line(row.drivers === null ? 'нет данных' : int(row.drivers), 'водители' + (row.when ? ` · ${row.when}` : '')),
+    line(uzNoData(row.off), 'заказы в день вне сезона'),
+    line(uzNoData(row.peak), 'заказы в день в пик сезона'),
+    row.growth === null ? null : line(signedPct(row.growth), 'в пик к обычному дню'),
+    row.noSheets ? h('div', { class:'tn' }, row.src) : null,
+  ];
+}
+const uzAria = ({ zone, row }) => !row ? `${zone.zone}: склада нет`
+  : `${row.region}: водителей ${row.drivers === null ? 'нет данных' : int(row.drivers)}, заказов в день вне сезона ${uzNoData(row.off)}, в пик ${uzNoData(row.peak)}`;
+function uzPin({ zone, row }, i){
+  const at = { t:[0, -UZ_PIN_R - 5], b:[0, UZ_PIN_R + 13], l:[-UZ_PIN_R - 5, 4], r:[UZ_PIN_R + 5, 4] }[zone.label_pos] || [0, UZ_PIN_R + 13];
+  return sv('g', { class:'pin hit', 'data-i':i, transform:`translate(${n(zone.x)} ${n(zone.y)})`, 'aria-hidden':'true' },
+    sv('circle', { r:UZ_PIN_R }), sv('text', { y:4 }, row.drivers === null ? '—' : int(row.drivers)),
+    sv('text', { class:'name ' + zone.label_pos, x:at[0], y:at[1] }, row.region));
+}
+function uzMap(rows){
+  const by = new Map(rows.map(r => [r.region, r]));
+  const items = uzZones.map(zone => ({ zone, row:zone.region ? by.get(zone.region) || null : null }));
+  const edge = sv('path', { class:'edge', visibility:'hidden' });
+  const svg = sv('svg', { viewBox:UZ_VIEW, role:'group', 'aria-label':'Карта складов Узбекистана: водители и заказы' },
+    items.map((it, i) => sv('path', { class:'zone hit ' + uzStep(it.row ? it.row.drivers : null), d:it.zone.path, 'data-i':i,
+      tabindex:0, role:'img', 'aria-label':uzAria(it) })),
+    edge, items.map((it, i) => it.row && n(it.zone.x) !== null ? uzPin(it, i) : null));
+  const wrap = h('div', { class:'plot' }, svg);
+  optBindTips(wrap, items, null, uzTipNodes);
+  wrap.querySelector('.opt-tip').classList.add('uz-tip');
+  /* обводка зоны под указателем — отдельным контуром поверх: иначе её перекрыли бы соседние зоны */
+  const show = i => { edge.setAttribute('d', items[i].zone.path); edge.setAttribute('visibility', 'visible'); };
+  const hide = () => edge.setAttribute('visibility', 'hidden');
+  svg.querySelectorAll('.hit').forEach(el => {
+    for (const ev of ['pointerenter', 'focus', 'click']) el.addEventListener(ev, () => show(Number(el.dataset.i)));
+    for (const ev of ['pointerleave', 'blur']) el.addEventListener(ev, hide);
+  });
+  return wrap;
+}
+function uzLegend(){
+  const label = i => i === 0 ? `до ${UZ_STEPS[0]}` : i === UZ_STEPS.length ? `больше ${UZ_STEPS[i - 1]}` : `${UZ_STEPS[i - 1] + 1}–${UZ_STEPS[i]}`;
+  return h('div', { class:'uz-legend' }, h('span', null, 'Водителей на складе:'),
+    ...[...UZ_STEPS, null].map((x, i) => h('span', null, h('i', { class:'s' + (i + 1) }), label(i))),
+    h('span', null, h('i', { class:'none' }), 'склада нет или нет данных'));
+}
+/* итог — без отдельных городов; заказы складываются только по складам, где есть оба числа */
+function uzTotal(rows){
+  const all = rows.filter(r => !r.sep), full = all.filter(r => r.off !== null && r.peak !== null);
+  const sum = (list, k) => list.length ? list.reduce((s, r) => s + (r[k] ?? 0), 0) : null;
+  const off = sum(full, 'off'), peak = sum(full, 'peak');
+  return { region:'Итого' + (all.length < rows.length ? ' без отдельных городов' : ''), drivers:sum(all, 'drivers'), when:null, off, peak,
+    growth:changePct(peak, off), full:full.length, count:all.length };
+}
+function renderUz(){
+  if (histLoading && !gsmRegions.length){ put('uz-map', histWait()); $('tbl-uz').replaceChildren(); return; }
+  if (gsmRegError){ put('uz-map', emptyBox('Справочник регионов не загрузился', gsmRegError)); $('tbl-uz').replaceChildren(); $('note-uz').textContent = ''; return; }
+  const rows = uzRows(), total = uzTotal(rows), season = uzSeason();
+  const onMap = new Set(uzZones.map(z => z.region)), lost = uzZones.length ? rows.filter(r => !onMap.has(r.region)).map(r => r.region) : [];
+  $('note-uz').textContent = ['Наведите на зону склада (на телефоне — нажмите). Зоны примерные.',
+    season ? `Пик сезона — ${season}.` : '',
+    uzOrdersError ? `Заказы не загрузились: ${uzOrdersError}. Обновите страницу.`
+      : !rows.some(r => r.off !== null || r.peak !== null) ? 'Заказов по складам пока нет — появятся после загрузки данных.'
+      : !total.full ? 'Итог заказов не посчитан: нет складов с обоими числами.'
+      : total.full < total.count ? `Итог заказов — только склады с обоими числами: ${total.full} из ${total.count}.` : '',
+    lost.length ? `Нет на карте: ${lost.join(', ')}.` : ''].filter(Boolean).join(' ');
+  if (uzError) put('uz-map', emptyBox('Карта не загрузилась', uzError));
+  else if (!uzZones.length) put('uz-map', emptyBox('Зон складов нет', 'Таблица region_zones пуста или к ней нет доступа.'));
+  else $('uz-map').replaceChildren(h('div', { class:'scroll' }, uzMap(rows)), uzLegend());
+  put('tbl-uz', table([
+    { t:'Склад', v:r => r.region },
+    { t:'Водителей', v:r => r.drivers, num:true, f:int, title:r => r.src },
+    { t:'Данные за', tip:'месяц файла ГСМ, из которого взято число водителей', v:r => r.when },
+    { t:'Заказов в день вне сезона', v:r => r.off, num:true, f:uzNoData },
+    { t:'Заказов в день в пик', tip:season ? `пик сезона — ${season}` : null, v:r => r.peak, num:true, f:uzNoData },
+    { t:'Рост в пик', tip:'(пик − вне сезона) / вне сезона', v:r => r.growth, num:true, f:signedPct },
+  ], rows, { total:rows.length ? total : null, empty:'Складов нет', emptyHint:'Таблица gsm_region_base не заполнена.' }));
+  uzScrollEast();   // раздел уже открыт, а карта нарисована заново (в скрытой вкладке ничего не делает)
+}
+/* касание мимо зоны прячет и обводку: у кружка нет фокуса, а pointerleave пальца приходит раньше click */
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest && e.target.closest('#uz-map .hit')) return;
+  const edge = document.querySelector('#uz-map .edge');
+  if (edge) edge.setAttribute('visibility', 'hidden');
+});
+/* на телефоне карта шире экрана: открываем её с востока, там почти все склады */
+function uzScrollEast(){
+  const box = $('uz-map').querySelector('.scroll');
+  if (box && narrow.matches && !box.scrollLeft) box.scrollLeft = box.scrollWidth;
+}
+
 /* ============ справочник: откуда данные и как считается ============ */
 /* Текст методики — в разметке (без цифр бизнеса: исходник публичный); цифры — живые таблицы из базы:
    справочник регионов (gsm_region_base) и настройки, от которых зависят Оптимизация и Гипотеза. */
@@ -4679,7 +4839,8 @@ async function loadOrdLoads(){
 }
 
 /* ============ разделы (боковая панель) ============ */
-const TABS = ['t-sum', 't-det', 't-an', 't-opt', 't-saas', 't-om', 't-ref', 't-sync', 't-cfg'];
+const narrow = matchMedia('(max-width:768px)');
+const TABS = ['t-sum', 't-det', 't-an', 't-opt', 't-saas', 't-om', 't-uz', 't-ref', 't-sync', 't-cfg'];
 function selectTab(id){
   for (const t of TABS){
     const on = t === id;
@@ -4688,11 +4849,13 @@ function selectTab(id){
     $($(t).getAttribute('aria-controls')).hidden = !on;
   }
   $('page-title').textContent = $(id).getAttribute('aria-label');
+  if (narrow.matches) $(id).scrollIntoView({ block:'nearest', inline:'center' });   // разделы на телефоне листаются
   /* загрузка и настройки от периода и города не зависят — фильтры там только мешают */
-  $('filters').hidden = ['t-sync', 't-cfg', 't-an', 't-opt', 't-saas', 't-om', 't-ref'].includes(id);
+  $('filters').hidden = ['t-sync', 't-cfg', 't-an', 't-opt', 't-saas', 't-om', 't-uz', 't-ref'].includes(id);
   if (routeMap) routeMap.fit();   // карта, нарисованная в скрытой вкладке, получила размер
   if (!session) return;
   if (id === 't-om') omShow();          // карта заказов грузится при первом открытии раздела
+  if (id === 't-uz') uzScrollEast();
   if (id === 't-sync') loadOrdLoads();
 }
 TABS.forEach((t, i) => {
@@ -4709,7 +4872,6 @@ TABS.forEach((t, i) => {
   });
 });
 /* на телефоне панель разделов горизонтальная — говорим об этом и экранному диктору */
-const narrow = matchMedia('(max-width:768px)');
 const syncOrientation = () => $('tabs').setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
 narrow.addEventListener('change', syncOrientation);
 syncOrientation();
@@ -4759,6 +4921,7 @@ async function signOut(reason){
   $('f-opt-month').replaceChildren();
   gsmRegions = []; gsmMonths = []; gsmRegError = null; saasUi = null; saasMonthMemo = { months:null, regs:null, val:null }; saasPresetMemo = { rows:null, settings:null, val:[] };
   saasOwnMemo = { rows:null, val:new Map() };
+  uzZones = []; uzOrders = []; uzError = uzOrdersError = null;
   for (const [id] of Object.values(SAAS_FIELDS)) $(id).value = '';
   ['saas-presets', 'saas-total', 'saas-winter', 'saas-img', 'saas-period', 'saas-from', 'saas-to'].forEach(id => $(id).replaceChildren());
   aliasMap = new Map(); imgLoads = []; imgSync = []; imgDraft = []; knownVehicles = null;
@@ -4766,9 +4929,9 @@ async function signOut(reason){
   ['tbl-img-preview', 'tbl-img-loads', 'tbl-img-sync'].forEach(id => $(id).replaceChildren());
   for (const k of Object.keys(csvTables)) delete csvTables[k];
   ['kpis', 'tbl-sum', 'tbl-det', 'route-detail', 'sum-route-detail', 'tbl-sync-city', 'tbl-sync', 'tbl-cfg', 'an-charts', 'tbl-an',
-    'opt-charts', 'tbl-opt', 'tbl-optd', 'saas-now', 'saas-chart', 'saas-matrix', 'tbl-saas', 'tbl-ref-regions', 'tbl-ref-cfg']
+    'opt-charts', 'tbl-opt', 'tbl-optd', 'saas-now', 'saas-chart', 'saas-matrix', 'tbl-saas', 'uz-map', 'tbl-uz', 'tbl-ref-regions', 'tbl-ref-cfg']
     .forEach(id => $(id).replaceChildren());
-  ['note-sum', 'note-det', 'note-an', 'note-opt', 'note-optd', 'note-saas', 'note-saas-reg'].forEach(id => { $(id).textContent = ''; });
+  ['note-sum', 'note-det', 'note-an', 'note-opt', 'note-optd', 'note-saas', 'note-saas-reg', 'note-uz'].forEach(id => { $(id).textContent = ''; });
   say('msg', '');
   conn('', '');
   /* следующий вошедший начинает со сводки, а не с чужой вкладки */

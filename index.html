@@ -700,7 +700,7 @@
         <div class="ref-block" id="ref-uz">
           <h3>Карта складов: водители и заказы</h3>
           <ul>
-            <li><b>Водители:</b> последний месяц файла ГСМ, где у склада есть число водителей (месяц подписан в подсказке и в таблице). Где путевых листов больше нет — машины из справочника регионов. В «Гипотезе» машин может быть другое число: там парк из справочника регионов.</li>
+            <li><b>Водители:</b> последний месяц файла ГСМ, где у склада есть число водителей (месяц подписан в подсказке и в таблице). Если число уточнили вручную (drivers_now в справочнике регионов), берётся оно — пока в файле ГСМ не появится месяц новее. Где путевых листов больше нет — машины из справочника регионов. В «Гипотезе» машин может быть другое число: там парк из справочника регионов.</li>
             <li><b>Заказы:</b> среднее в день вне сезона и в пик; сезон — настройки high_season_from и high_season_to. Загружаются вручную (таблица region_orders). <b>Рост:</b> <span class="f">(пик − вне сезона) / вне сезона</span>.</li>
             <li><b>Зоны примерные:</b> область целиком; где в области два склада — по районам, куда склады фактически возят. Итог — без городов из настройки separate_cities.</li>
             <li>Границы: geoBoundaries — OpenStreetMap (ODbL) и OCHA (CC BY 3.0 IGO); упрощены и объединены в зоны.</li>
@@ -3755,12 +3755,15 @@ let uzZones = [], uzOrders = [], uzError = null, uzOrdersError = null;
 
 const uzStep = v => v === null ? 'none' : 's' + (UZ_STEPS.filter(x => v > x).length + 1);
 const uzSeason = () => ['high_season_from', 'high_season_to'].map(k => String(settings[k] ?? '').split('-').reverse().join('.')).filter(Boolean).join(' – ');
-/* водителей на складе: последний месяц файла ГСМ; путевых листов больше нет — машины из справочника */
+/* водителей на складе: уточнённое пользователем число (drivers_now), пока в файле ГСМ нет месяца новее; иначе — последний
+   месяц файла ГСМ; путевых листов больше нет — машины из справочника. why — пояснение в подсказке */
 function uzDrivers(reg){
-  if (reg.dextra_pay_from) return { drivers:n(reg.cars), when:'сейчас', noSheets:true, src:`машин в Dextra, путевых листов нет с ${ymName(ym(reg.dextra_pay_from), true)}` };
   const last = gsmMonths.filter(m => m.region === reg.region && n(m.drivers) > 0 && !m.bad_reason)
     .reduce((a, b) => !a || b.month > a.month ? b : a, null);
-  return last ? { drivers:n(last.drivers), when:ymName(ym(last.month)), src:'файл ГСМ' } : { drivers:null, when:null, src:null };
+  if (n(reg.drivers_now) !== null && !(last && ym(last.month) > ym(reg.drivers_now_on)))
+    return { drivers:n(reg.drivers_now), when:ymName(ym(reg.drivers_now_on)), why:`уточнено ${ruDate(reg.drivers_now_on)}` };
+  if (reg.dextra_pay_from) return { drivers:n(reg.cars), when:'сейчас', why:`машин в Dextra, путевых листов нет с ${ymName(ym(reg.dextra_pay_from), true)}` };
+  return last ? { drivers:n(last.drivers), when:ymName(ym(last.month)), why:null } : { drivers:null, when:null, why:null };
 }
 function uzRows(){
   const sep = separateCities(), orders = new Map(uzOrders.map(o => [o.region, o]));
@@ -3780,7 +3783,7 @@ function uzTipNodes({ zone, row }){
     line(uzNoData(row.off), 'заказы в день вне сезона'),
     line(uzNoData(row.peak), 'заказы в день в пик сезона'),
     row.growth === null ? null : line(signedPct(row.growth), 'в пик к обычному дню'),
-    row.noSheets ? h('div', { class:'tn' }, row.src) : null,
+    row.why ? h('div', { class:'tn' }, row.why) : null,
   ];
 }
 const uzAria = ({ zone, row }) => !row ? `${zone.zone}: склада нет`
@@ -3842,8 +3845,8 @@ function renderUz(){
   else $('uz-map').replaceChildren(h('div', { class:'scroll' }, uzMap(rows)), uzLegend());
   put('tbl-uz', table([
     { t:'Склад', v:r => r.region },
-    { t:'Водителей', v:r => r.drivers, num:true, f:int, title:r => r.src },
-    { t:'Данные за', tip:'месяц файла ГСМ, из которого взято число водителей', v:r => r.when },
+    { t:'Водителей', v:r => r.drivers, num:true, f:int, title:r => r.why ?? (r.when ? 'файл ГСМ' : null) },
+    { t:'Данные за', tip:'месяц файла ГСМ, из которого взято число водителей, или месяц, когда его уточнили', v:r => r.when },
     { t:'Заказов в день вне сезона', v:r => r.off, num:true, f:uzNoData },
     { t:'Заказов в день в пик', tip:season ? `пик сезона — ${season}` : null, v:r => r.peak, num:true, f:uzNoData },
     { t:'Рост в пик', tip:'(пик − вне сезона) / вне сезона', v:r => r.growth, num:true, f:signedPct },
